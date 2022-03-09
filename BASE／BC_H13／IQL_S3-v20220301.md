@@ -95,9 +95,3 @@
 | 3vs1 soul point    |       |  7.330×10<sup>-3</sup> | 1.461×10<sup>-1</sup> | -2.517×10<sup>-3</sup> | -1.620×10<sup>-4</sup> |  1.482×10<sup>-2</sup> |  1.718×10<sup>-2</sup> |
 | 3vs1 top rate      |       |  2.581×10<sup>-1</sup> | 1.915×10<sup>-1</sup> |  2.468×10<sup>-1</sup> |  2.495×10<sup>-1</sup> |  2.667×10<sup>-1</sup> |  2.694×10<sup>-1</sup> |
 | 3vs1 ranking diff  |       | -8.413×10<sup>-2</sup> |  2.080×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -6.041×10<sup>-2</sup> | -5.057×10<sup>-2</sup> |
-
-<chart type="gauge" minor_ticks="5">
-Label,Value
-Speed,55
-Pressure,95
-</chart>
