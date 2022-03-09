@@ -51,8 +51,19 @@
 
 # Optimization
 
-* Expectile: 0.9
-* Soft update (Polyak averaging) rate of target networks: 0.1
+## Implicit Q-learning (IQL)
+
+* Expectile (<var>τ</var>): 0.9
+* Soft update (Polyak averaging) rate of target networks (<var>α</var>): 0.1
+* Optimizer: [LAMB](https://arxiv.org/abs/1904.00962)
+* Learning rate: 0.001
+* ε: 1.0e-6
+* Batch size: 4096
+* &#x23; of training epochs: 1
+
+## Advantage Weighted Regression (AWR)
+
+* Inverse temperature (<var>β</var>): 1.0
 * Optimizer: [LAMB](https://arxiv.org/abs/1904.00962)
 * Learning rate: 0.001
 * ε: 1.0e-6
