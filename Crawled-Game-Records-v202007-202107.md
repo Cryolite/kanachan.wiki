@@ -3,4 +3,4 @@
 * Room: Gold, Jade, and Throne
 * &#x23; of games: 10406221
 * &#x23; of rounds: 
-* &#x23; of samples:
+* &#x23; of samples: 5355116126
