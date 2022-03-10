@@ -8,13 +8,13 @@ Therefore, the most direct method is used to compare and evaluate the performanc
 
 In the performance comparison and evaluation in this project, the model to be evaluated is called the _proposed model_, and the model that will be used as the baseline for the performance evaluation of the proposed model in the performance comparison is called the _baseline model_.
 
-## Styles of Comparison between Two Models for 4-player Mahjong
+# Styles of Comparison between Two Models for 4-player Mahjong
 
 In comparing given two models, the proposed model and the baseline model, by actual 4-player mahjong matches, three different styles can be considered. In this project, they are called the _1vs3 style_, the _2vs2 style_, and the _3vs1 style_, respectively.
 
 In the _1vs3 style_, one of the four mahjong players is played by the proposed model and the other three are played by the baseline model. In the _2vs2 style_, two players are played by the proposed model and the other two are played by the baseline model. In the _3vs1 style_, the roles of the proposed model and the baseline model in the 1vs3 style are swapped.
 
-## Duplicate Mahjong for Performance Comparison
+# Duplicate Mahjong for Performance Comparison
 
 The most difficult aspect of comparing the performance of mahjong AIs is that, mahjong is an incomplete information game in which a large portion of the extremely large state space is hidden, the results obtained in each trial are highly random, and a large number of trials are required to obtain statistically reliable results of performance evaluation.
 
@@ -26,17 +26,17 @@ The idea is simple. In duplicate mahjong, multiple games are played with the sam
 
 By using this trick, it is expected to drastically reduce the randomness of mahjong and obtain more reliable results.
 
-## Metrics of Quantitative Performance Comparison and Evaluation
+# Metrics of Quantitative Performance Comparison and Evaluation
 
 For each metric, not only its mean value is shown, but also its [unbiased sample variance](https://en.wikipedia.org/wiki/Bessel%27s_correction). In addition, the 95% and 99% confidence intervals for each metric calculated from the distribution that it (approximately) obeys are also provided.
 
-### Average Ranking of the Proposed Model
+## Average Ranking of the Proposed Model
 
 * Values between completely identical models converge to 2.5.
 * Lower is better.
 * This obeys the [Student's <var>t</var>-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) with <var>n</var> - 1 degrees of freedom, where <var>n</var> is equal to (# of games)×PoV of the proposed model.
 
-### Average Game Delta of Grading Points of the Proposed Model
+## Average Game Delta of Grading Points of the Proposed Model
 
 This metric is the expected increase or decrease in grading points of the proposed model per game, assuming that the grade of the proposed model is Saint 3 and that all games are played in the Jade room.
 
@@ -44,7 +44,7 @@ This metric is the expected increase or decrease in grading points of the propos
 * Higher is better.
 * This obeys the [Student's <var>t</var>-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) with <var>n</var> - 1 degrees of freedom, where <var>n</var> is equal to (# of games)×PoV of the proposed model.
 
-### Average Game Delta of Soul Points of the Proposed Model
+## Average Game Delta of Soul Points of the Proposed Model
 
 This metric is the expected increase or decrease in soul points of the proposed model per game, assuming that the grade of the proposed model is Celestial and that all games are played in the Throne room.
 
@@ -52,7 +52,7 @@ This metric is the expected increase or decrease in soul points of the proposed 
 * Higher is better.
 * This obeys the [Student's <var>t</var>-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) with <var>n</var> - 1 degrees of freedom, where <var>n</var> is equal to (# of games)×PoV of the proposed model.
 
-### Top Rate of the Proposed Model
+## Top Rate of the Proposed Model
 
 This metric is the rate of games in which the proposed model takes the first place.
 
@@ -60,7 +60,7 @@ This metric is the rate of games in which the proposed model takes the first pla
 * Higher is better.
 * The number of games where the proposed model takes the first place obeys the [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution), and its rate can be approximated very well by the [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution) if the total number of games is reasonably large.
 
-### Quinella Rate of the Proposed Model
+## Quinella Rate of the Proposed Model
 
 This metric is the rate of games in which the proposed model takes the first or second place. Note that quinella rate is called "連対率" in Japanese.
 
@@ -68,7 +68,7 @@ This metric is the rate of games in which the proposed model takes the first or 
 * Higher is better.
 * The number of games where the proposed model takes the first or second place obeys the [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution), and its rate can be approximated very well by the [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution) if the total number of games is reasonably large.
 
-### Average Ranking Difference between the Proposed Model and the Baseline Model
+## Average Ranking Difference between the Proposed Model and the Baseline Model
 
 This metric is a statistic about the average ranking of the proposed model minus the average ranking of the baseline model in each game. For example, if the proposed model takes the 2nd place in a 1vs3 style game, the average rank of the proposed model is equal to 2. On the other hand, since the baseline model takes the 1st, 3rd, and 4th places in this game, the average rank of the baseline model is equal to 8/3 (≒2.66). Thus, the metric for this game is 2-8/3=-2/3 (≒-0.66).
 
