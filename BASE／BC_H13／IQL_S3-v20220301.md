@@ -1,6 +1,8 @@
 # Model
 
-## Encoder
+## Value Network <var>V</var>(<var>s</var>)
+
+### Encoder
 
 * Type: Transformer encoder layers (the same network structure as the one used for [BERT<sub>BASE</sub>](https://arxiv.org/abs/1810.04805))
   * Dimension: 768
@@ -11,21 +13,32 @@
   * Dropout rate in training: 0.1
   * Initialization: Transferred from the trained encoder of [BASE／BC_H13 v20220210](BASE%EF%BC%8FBC_H13-v20220210)
 
-## Decoder
-
-### Value Network <var>V</var>(<var>s</var>)
+### Decoder
 
 * Type: Single-layer position-wise feedforward network
   * Dimension: 3072
-  * Activation function: GELU
+  * Activation function: [GELU](https://arxiv.org/abs/1606.08415)
   * Dropout rate in training: 0.1
   * Initialization: Random
 
-### Q Network <var>Q</var>(<var>s</var>, <var>a</var>)
+## Q Network <var>Q</var>(<var>s</var>, <var>a</var>)
+
+### Encoder
+
+* Type: Transformer encoder layers (the same network structure as the one used for [BERT<sub>BASE</sub>](https://arxiv.org/abs/1810.04805))
+  * Dimension: 768
+  * &#x23; of heads: 12
+  * Dimension of feedforward networks: 3072
+  * &#x23; of layers: 12
+  * Activation function: [GELU](https://arxiv.org/abs/1606.08415)
+  * Dropout rate in training: 0.1
+  * Initialization: Transferred from the trained encoder of [BASE／BC_H13 v20220210](BASE%EF%BC%8FBC_H13-v20220210)
+
+### Decoder
 
 * Type: [Dueling network](https://arxiv.org/abs/1511.06581) with two single-layer position-wise feedforward networks
   * Dimension: 3072
-  * Activation function: GELU
+  * Activation function: [GELU](https://arxiv.org/abs/1606.08415)
   * Dropout rate in training: 0.1
   * Initialization: Random
 
@@ -36,18 +49,13 @@
 
 # Data
 
-## Crawled Data
+## Crawled Game Records
 
-* Period: 2020/07/11 ~ 2021/07/31
-* Game style: 4-player, half- and quarter-length games
-* Room: Gold, Jade, and Throne
-* &#x23; of games: 
-* &#x23; of rounds:
-* &#x23; of samples:
+[Crawled Game Records v202007_202107](Crawled-Game-Records-v202007_202107)
 
 ## Training Examples
 
-100044800 samples randomly sampled from the crawled data and shuffled.
+100044800 samples randomly sampled from the crawled game records and shuffled.
 
 # Optimization
 
