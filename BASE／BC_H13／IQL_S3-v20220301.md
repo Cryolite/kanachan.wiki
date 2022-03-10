@@ -45,7 +45,7 @@
 ## Objective
 
 * Type: [Implicit Q-learning (IQL)](https://arxiv.org/abs/2110.06169)
-  * Reward: Game delta of grading points for Saint 3
+  * Reward: Game delta of grading points as a Saint 3 player in the Jade room
 
 # Data
 
