@@ -80,6 +80,10 @@
 
 # Quantitative Comparison with [BASE／BC_H13 v20220210](BASE%EF%BC%8FBC_H13-v20220210) as the Baseline
 
+Please refer to [Methods and Metrics in Performance Comparison and Evaluation](Methods-and-Metrics-in-Performance-Comparison-and-Evaluation) for the evaluation method and the meaning of each metric.
+
+2500 sets of duplicate mahjong for the 1vs3 and 3vs1 styles, respectively, and 1666 sets for the 2vs2 style.
+
 |                    |       | average                | variance<br/>(unbiased) | 99% CI LL              | 95% CI LL              | 95% CI UL              | 99% CI UL              |
 | ------------------ | ----: | ---------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
 | 1vs3 # of games    | 10000 |                        |                       |                        |                        |                        |                        |
