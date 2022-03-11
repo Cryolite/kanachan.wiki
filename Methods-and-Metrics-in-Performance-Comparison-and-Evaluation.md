@@ -2,7 +2,7 @@
 
 Comparing the performance of two given models is essential in training of a mahjong AI. Which is the best model, how far along is the training, has the training already converged, and what are the optimal hyperparameters? Performance comparisons among models are indispensable in making judgments on them. Learning without performance comparisons is tantamount to groping in the dark.
 
-Several research papers and web articles on developing mahjong AI use various metrics for performance comparison and evaluation. Examples include the value of the loss function, the rate that the model's selection matches the selection of expert mahjong players on particular points in games, which is known as the agreement rate on game records (牌譜一致率), and so on. However, in the course of this project, it has been becoming clear that these indirect measures are of little use in evaluating model performance.
+Several research papers and web articles on developing mahjong AI use various metrics for performance comparison and evaluation. Examples include the value of the loss function, the rate that the model's selection matches the selection of expert mahjong players on particular points in game records, which is known as the agreement rate on game records (牌譜一致率), and so on. However, in the course of this project, it has been becoming clear that these indirect measures are of little use in evaluating model performance.
 
 Therefore, the most direct method is used to compare and evaluate the performance of mahjong AI models in this project. In other words, two given models are actually played against each other, and the statistical results obtained from a large amount of actual games are used as a benchmark for performance comparison.
 
@@ -10,7 +10,7 @@ In the performance comparison and evaluation in this project, the model to be ev
 
 # Styles of Comparison between Two Models for 4-player Mahjong
 
-In comparing given two models, the proposed model and the baseline model, by actual 4-player mahjong matches, three different styles can be considered. In this project, they are called the _1vs3 style_, the _2vs2 style_, and the _3vs1 style_, respectively.
+In comparing given two models, the proposed model and the baseline model, by actual 4-player mahjong games, three different styles can be considered. In this project, they are called the _1vs3 style_, the _2vs2 style_, and the _3vs1 style_, respectively.
 
 In the _1vs3 style_, one of the four mahjong players is played by the proposed model and the other three are played by the baseline model. In the _2vs2 style_, two players are played by the proposed model and the other two are played by the baseline model. In the _3vs1 style_, the roles of the proposed model and the baseline model in the 1vs3 style are swapped.
 
@@ -22,9 +22,9 @@ To significantly alleviate the above difficulties, this project introduces a sim
 
 The trick is called _duplicate mahjong_ (複式麻雀).
 
-The idea is simple. In duplicate mahjong, multiple games are played with the same tile wall, and therefore the same initial hands. For example, in the 1vs3 style, there are a total of 4 possible seating arrangements for the two models, the proposed model and the baseline model, so 4 games are played with the same tile wall but with different seating arrangements. These 4 games constitute one _set_. Multiple sets each consisting of 4 games with the same tile wall are conducted. The 3vs1 style also has 4 games per set. The 2vs2 style has 6 possible seating arrangements for the two models, so 6 games with the same tile wall constitute one _set_.
+The idea is simple. In duplicate mahjong, multiple games are played with the same tile wall, and therefore the same initial hands. For example, in the 1vs3 style, there are a total of 4 possible seating arrangements for the two models, the proposed model and the baseline model, so 4 games are played with the same tile wall but with different seating arrangements. These 4 games constitute one _set_ of duplicate mahjong. Multiple sets each consisting of 4 games with the same tile wall are conducted. The 3vs1 style also has 4 games per set. The 2vs2 style has 6 possible seating arrangements for the two models, so 6 games with the same tile wall constitute one _set_.
 
-By using this trick, it is expected to drastically reduce the randomness of mahjong and obtain more reliable results.
+By using this trick, it is expected to drastically reduce the randomness of mahjong and obtain much more reliable results.
 
 # Metrics of Quantitative Performance Comparison and Evaluation
 
