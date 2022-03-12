@@ -82,7 +82,7 @@
 
 Please refer to [Methods and Metrics in Performance Comparison and Evaluation](Methods-and-Metrics-in-Performance-Comparison-and-Evaluation) for the evaluation method and the meaning of each metric.
 
-2500 sets of duplicate mahjong for the 1vs3 and 3vs1 styles, respectively, and 1666 sets for the 2vs2 style. All games are half-length.
+2500 sets of duplicate mahjong for the 1vs3 and 3vs1 styles, respectively, and 1666 or 1667 sets for the 2vs2 style. All games are half-length.
 
 |                    |       | average                | variance<br/>(unbiased) | 99% CI LL              | 95% CI LL              | 95% CI UL              | 99% CI UL              |
 | ------------------ | ----: | ---------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
