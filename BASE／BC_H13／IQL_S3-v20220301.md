@@ -76,7 +76,7 @@
 * Learning rate: 0.001
 * ε: 1.0e-6
 * Batch size: 4096
-* &#x23; of training epochs: 1
+* &#x23; of training epochs: 1 (More than 1 epoch seem to result in overfitting)
 
 # Quantitative Comparison with [BASE／BC_H13 v20220210](BASE%EF%BC%8FBC_H13-v20220210) as the Baseline
 
