@@ -82,35 +82,37 @@
 
 Please refer to [Methods and Metrics in Performance Comparison and Evaluation](Methods-and-Metrics-in-Performance-Comparison-and-Evaluation) for the evaluation method and the meaning of each metric.
 
-2500 sets of duplicate mahjong for the 1vs3 and 3vs1 styles, respectively, and 1666 or 1667 sets for the 2vs2 style. All games are half-length.
+2500 sets of duplicate mahjong for the 1vs3 and 3vs1 styles, respectively, and 1667 sets for the 2vs2 style. All games are half-length.
 
 |                    |       | average                | variance<br/>(unbiased) | 99% CI LL              | 95% CI LL              | 95% CI UL              | 99% CI UL              |
 | ------------------ | ----: | ---------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
 | 1vs3 # of games    | 10000 |                        |                       |                        |                        |                        |                        |
-| 1vs3 ranking       |       |   2.432×10<sup>0</sup> |  1.274×10<sup>0</sup> |   2.403×10<sup>0</sup> |   2.410×10<sup>0</sup> |   2.454×10<sup>0</sup> |   2.461×10<sup>0</sup> |
-| 1vs3 grading point |       |  -1.145×10<sup>1</sup> |  2.428×10<sup>4</sup> |  -1.546×10<sup>1</sup> |  -1.450×10<sup>1</sup> |  -8.396×10<sup>0</sup> |  -7.436×10<sup>0</sup> |
-| 1vs3 soul point    |       |  2.308×10<sup>-2</sup> | 1.475×10<sup>-1</sup> |  1.319×10<sup>-2</sup> |  1.555×10<sup>-2</sup> |  3.061×10<sup>-2</sup> |  3.297×10<sup>-2</sup> |
-| 1vs3 top rate      |       |  2.772×10<sup>-1</sup> | 2.004×10<sup>-5</sup> |  2.657×10<sup>-1</sup> |  2.684×10<sup>-1</sup> |  2.860×10<sup>-1</sup> |  2.887×10<sup>-1</sup> |
-| 1vs3 quinella rate |       |  5.277×10<sup>-1</sup> | 2.493×10<sup>-5</sup> |  5.148×10<sup>-1</sup> |  5.179×10<sup>-1</sup> |  5.375×10<sup>-1</sup> |  5.406×10<sup>-1</sup> |
-| 1vs3 ranking diff  |       | -9.027×10<sup>-2</sup> |  2.364×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -6.498×10<sup>-2</sup> | -5.450×10<sup>-2</sup> |
+| 1vs3 ranking       |       |   2.457×10<sup>0</sup> |  1.306×10<sup>0</sup> |   2.428×10<sup>0</sup> |   2.435×10<sup>0</sup> |   2.479×10<sup>0</sup> |   2.486×10<sup>0</sup> |
+| 1vs3 grading point |       |  -1.631×10<sup>1</sup> |  2.526×10<sup>4</sup> |  -2.040×10<sup>1</sup> |  -1.943×10<sup>1</sup> |  -1.319×10<sup>1</sup> |  -1.222×10<sup>1</sup> |
+| 1vs3 soul point    |       |  1.488×10<sup>-2</sup> | 1.508×10<sup>-1</sup> |  4.875×10<sup>-3</sup> |  7.268×10<sup>-3</sup> |  2.249×10<sup>-2</sup> |  2.488×10<sup>-2</sup> |
+| 1vs3 top rate      |       |  2.760×10<sup>-1</sup> | 1.998×10<sup>-5</sup> |  2.645×10<sup>-1</sup> |  2.672×10<sup>-1</sup> |  2.848×10<sup>-1</sup> |  2.875×10<sup>-1</sup> |
+| 1vs3 quinella rate |       |  5.198×10<sup>-1</sup> | 2.496×10<sup>-5</sup> |  5.069×10<sup>-1</sup> |  5.100×10<sup>-1</sup> |  5.296×10<sup>-1</sup> |  5.327×10<sup>-1</sup> |
+| 1vs3 ranking diff  |       | -5.733×10<sup>-2</sup> |  2.322×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -3.226×10<sup>-2</sup> | -2.188×10<sup>-2</sup> |
 |                    |       |                        |                       |                        |                        |                        |                        |
-| 2vs2 # of games    |  9996 |                        |                       |                        |                        |                        |                        |
-| 2vs2 ranking       |       |   2.461×10<sup>0</sup> |  1.263×10<sup>0</sup> |   2.432×10<sup>0</sup> |   2.439×10<sup>0</sup> |   2.483×10<sup>0</sup> |   2.490×10<sup>0</sup> |
-| 2vs2 grading point |       |  -1.530×10<sup>1</sup> |  2.450×10<sup>4</sup> |  -1.933×10<sup>1</sup> |  -1.837×10<sup>1</sup> |  -1.223×10<sup>1</sup> |  -1.127×10<sup>1</sup> |
-| 2vs2 soul point    |       |  1.359×10<sup>-2</sup> | 1.464×10<sup>-1</sup> |  3.730×10<sup>-3</sup> |  6.088×10<sup>-3</sup> |  2.109×10<sup>-2</sup> |  2.345×10<sup>-2</sup> |
-| 2vs2 top rate      |       |  2.623×10<sup>-1</sup> | 1.935×10<sup>-5</sup> |  2.510×10<sup>-1</sup> |  2.537×10<sup>-1</sup> |  2.709×10<sup>-1</sup> |  2.736×10<sup>-1</sup> |
-| 2vs2 quinella rate |       |  5.211×10<sup>-1</sup> | 2.497×10<sup>-5</sup> |  5.082×10<sup>-1</sup> |  5.113×10<sup>-1</sup> |  5.309×10<sup>-1</sup> |  5.340×10<sup>-1</sup> |
-| 2vs2 ranking diff  |       | -7.653×10<sup>-2</sup> |  1.764×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -5.468×10<sup>-2</sup> | -4.562×10<sup>-2</sup> |
+| 2vs2 # of games    | 10002 |                        |                       |                        |                        |                        |                        |
+| 2vs2 ranking       |       |   2.428×10<sup>0</sup> |  1.279×10<sup>0</sup> |   2.399×10<sup>0</sup> |   2.406×10<sup>0</sup> |   2.450×10<sup>0</sup> |   2.457×10<sup>0</sup> |
+| 2vs2 grading point |       |  -1.125×10<sup>1</sup> |  2.442×10<sup>4</sup> |  -1.528×10<sup>1</sup> |  -1.431×10<sup>1</sup> |  -8.187×10<sup>0</sup> |  -7.224×10<sup>0</sup> |
+| 2vs2 soul point    |       |  2.461×10<sup>-2</sup> | 1.480×10<sup>-1</sup> |  1.470×10<sup>-2</sup> |  1.707×10<sup>-3</sup> |  3.215×10<sup>-2</sup> |  3.452×10<sup>-2</sup> |
+| 2vs2 top rate      |       |  2.794×10<sup>-1</sup> | 1.007×10<sup>-5</sup> |  2.712×10<sup>-1</sup> |  2.732×10<sup>-1</sup> |  2.856×10<sup>-1</sup> |  2.876×10<sup>-1</sup> |
+| 2vs2 quinella rate |       |  5.302×10<sup>-1</sup> | 1.245×10<sup>-5</sup> |  5.211×10<sup>-1</sup> |  5.233×10<sup>-1</sup> |  5.371×10<sup>-1</sup> |  5.393×10<sup>-1</sup> |
+| 2vs2 ranking diff  |       | -1.439×10<sup>-1</sup> |  1.658×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -1.227×10<sup>-1</sup> | -1.139×10<sup>-1</sup> |
 |                    |       |                        |                       |                        |                        |                        |                        |
 | 3vs1 # of games    | 10000 |                        |                       |                        |                        |                        |                        |
-| 3vs1 ranking       |       |   2.479×10<sup>0</sup> |  1.261×10<sup>0</sup> |   2.450×10<sup>0</sup> |   2.457×10<sup>0</sup> |   2.501×10<sup>0</sup> |   2.508×10<sup>0</sup> |
-| 3vs1 grading point |       |  -1.707×10<sup>1</sup> |  2.458×10<sup>4</sup> |  -2.111×10<sup>1</sup> |  -2.014×10<sup>1</sup> |  -1.400×10<sup>1</sup> |  -1.303×10<sup>1</sup> |
-| 3vs1 soul point    |       |  7.330×10<sup>-3</sup> | 1.461×10<sup>-1</sup> | -2.517×10<sup>-3</sup> | -1.620×10<sup>-4</sup> |  1.482×10<sup>-2</sup> |  1.718×10<sup>-2</sup> |
-| 3vs1 top rate      |       |  2.581×10<sup>-1</sup> | 1.915×10<sup>-5</sup> |  2.468×10<sup>-1</sup> |  2.495×10<sup>-1</sup> |  2.667×10<sup>-1</sup> |  2.694×10<sup>-1</sup> |
-| 3vs1 quinella rate |       |  5.102×10<sup>-1</sup> | 2.499×10<sup>-5</sup> |  4.973×10<sup>-1</sup> |  5.004×10<sup>-1</sup> |  5.200×10<sup>-1</sup> |  5.231×10<sup>-1</sup> |
-| 3vs1 ranking diff  |       | -8.413×10<sup>-2</sup> |  2.080×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -6.041×10<sup>-2</sup> | -5.057×10<sup>-2</sup> |
+| 3vs1 ranking       |       |   2.482×10<sup>0</sup> |  1.260×10<sup>0</sup> |   2.453×10<sup>0</sup> |   2.460×10<sup>0</sup> |   2.504×10<sup>0</sup> |   2.511×10<sup>0</sup> |
+| 3vs1 grading point |       |  -1.749×10<sup>1</sup> |  2.458×10<sup>4</sup> |  -2.153×10<sup>1</sup> |  -2.056×10<sup>1</sup> |  -1.442×10<sup>1</sup> |  -1.345×10<sup>1</sup> |
+| 3vs1 soul point    |       |  6.410×10<sup>-3</sup> | 1.461×10<sup>-1</sup> | -3.707×10<sup>-3</sup> | -1.352×10<sup>-3</sup> |  1.363×10<sup>-2</sup> |  1.599×10<sup>-2</sup> |
+| 3vs1 top rate      |       |  2.572×10<sup>-1</sup> | 6.369×10<sup>-6</sup> |  2.507×10<sup>-1</sup> |  2.523×10<sup>-1</sup> |  2.621×10<sup>-1</sup> |  2.637×10<sup>-1</sup> |
+| 3vs1 quinella rate |       |  5.084×10<sup>-1</sup> | 8.331×10<sup>-6</sup> |  5.010×10<sup>-1</sup> |  5.027×10<sup>-1</sup> |  5.141×10<sup>-1</sup> |  5.158×10<sup>-1</sup> |
+| 3vs1 ranking diff  |       | -7.067×10<sup>-2</sup> |  2.162×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -4.648×10<sup>-2</sup> | -3.646×10<sup>-2</sup> |
 
 ## Supplemental: AWR epoch = 2 (probably overfitting)
+
+(FIXME: Buggy results as of 2022/03/26)
 
 |                    |       | average                | variance<br/>(unbiased) | 99% CI LL              | 95% CI LL              | 95% CI UL              | 99% CI UL              |
 | ------------------ | ----: | ---------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
@@ -139,6 +141,8 @@ Please refer to [Methods and Metrics in Performance Comparison and Evaluation](M
 | 3vs1 ranking diff  |       | -6.013×10<sup>-2</sup> |  2.184×10<sup>0</sup> |    N/A<br/>(one-sided) |    N/A<br/>(one-sided) | -3.582×10<sup>-2</sup> | -2.574×10<sup>-2</sup> |
 
 ## Supplemental: AWR <var>β</var> = 2.0 (worse than <var>β</var> = 1.0)
+
+(FIXME: Buggy results as of 2022/03/26)
 
 |                    |       | average                | variance<br/>(unbiased) | 99% CI LL              | 95% CI LL              | 95% CI UL              | 99% CI UL              |
 | ------------------ | ----: | ---------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
