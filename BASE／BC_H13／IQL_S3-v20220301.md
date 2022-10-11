@@ -61,6 +61,7 @@
 
 ## Implicit Q-learning (IQL)
 
+* Discount factor (<var>γ</var>): 0.99
 * Expectile (<var>τ</var>): 0.9
 * Soft update (Polyak averaging) rate of target networks (<var>α</var>): 0.1
 * Optimizer: [LAMB](https://arxiv.org/abs/1904.00962)
