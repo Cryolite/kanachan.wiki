@@ -293,26 +293,26 @@ The 6th field consists of some aspects of the final result of the round and game
 
 ## Training Data Format for Offline Reinforcement Learning
 
-Roughly speaking, the *training data format for offline reinforcement learning* represents the set of either quadraples (*s*, *a*, *s*', *o*) or triplets (*s*, *a*, *o*).
+Roughly speaking, the *training data format for offline reinforcement learning* consists of a set of either quadraples (*s*, *a*, *s*', *o*) or triplets (*s*, *a*, *o*), which represent state transitions between pairs of two consecutive decision making points.
 
-In the former, (*s*, *a*, *s*', *o*), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each round for any given player. *a* represents the action taken by the player at *s*. That is, (*s*, *a*, *s*') represents a state transition from the perspective of a player. *o* is the result of the round.
+In the former, (*s*, *a*, *s*', *o*), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each round for any given player. *a* represents the action taken by the player at *s*. That is, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player. *o* is the result of the round.
 
 In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision-making point from the perspective of a player in each round. Note that (*s*, *a*, *o*) represents the last decision-making point "from the perspective of a player", so there are four (*s*, *a*, *o*) in each round of a 4-player mahjong game. *a* represents the action taken by the player at *s*. That is, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each round, where *a* is the last action taken by the player in that round. *o* is the result of the round and the game.
 
-Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the round is represented by one text line. Each line is tab-separated into either 10 or 8 fields, and each field is in turn comma-separated into elements.
+Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the round is represented by one text line. Each line is tab-separated into either 10 or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. Lines with 8 tab-separated fields are annotations of state transitions from a decision-making point to the terminal state of the round.
 
-Each line with 10 columns is as follows:
+Each line with 10 tab-separated fields is as follows:
 
 ```
 (FIRST SPARSE FEATURES)\t(FIRST NUMERIC FEATURES)\t(FIRST PROGRESSION FEATURES)\t(FIRST OPTION FEATURES)\t(ACTION INDEX)\t(SECOND SPARSE FEATURES)\t(SECOND NUMERIC FEATURES)\t(SECOND PROGRESSION FEATURES)\t(SECOND OPTION FEATURES)\t(DELTA ROUND SCORE)
 ```
 
-In each line with 10 columns, the first 4 columns (FIRST SPARSE FEATURES, FIRST NUMERIC FEATURES, FIRST PROGRESSION FEATURES, and FIRST OPTION FEATURES) represent the situation of the decision-making point before the transition, the next column (ACTION INDEX) represents the action taken by the player causing the transition, the next 4 columns (SECOND SPARSE FEATURES, SECOND NUMERIC FEATURES, SECOND PROGRESSION FEATURES, and SECOND OPTION FEATURES) represent the situation of the decision making point after the transition, and the final column (DELTA ROUND SCORE) is the result of the round, i.e., the round delta of the score.
+In each line with 10 tab-separated fields, the first 4 fields (FIRST SPARSE FEATURES, FIRST NUMERIC FEATURES, FIRST PROGRESSION FEATURES, and FIRST OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition, the next 4 fields (SECOND SPARSE FEATURES, SECOND NUMERIC FEATURES, SECOND PROGRESSION FEATURES, and SECOND OPTION FEATURES) represent the situation of the decision making point after the transition, and the final field (DELTA ROUND SCORE) is the result of the round, i.e., the round delta of the score.
 
-In each line with 8 is as follows:
+In each line with 8 tab-separated field is as follows:
 
 ```
 (SPARSE FEATURES)\t(NUMERIC FEATURES)\t(PROGRESSION FEATURES)\t(OPTION FEATURES)\t(ACTION INDEX)\t(DELTA ROUND SCORE)\t(GAME RANK)\t(GAME SCORE)
 ```
 
-In each line with 8 columns, the first 4 columns (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next column (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 3 columns represent the result of the round and the game, i.e., the score delta in the round, the final rank and score at the game end.
+In each line with 8 tab-separated fields, the first 4 fields (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 3 fields represent the result of the round and the game, i.e., the score delta in the round, the final rank and score at the game end.
