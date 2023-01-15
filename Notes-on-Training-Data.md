@@ -1,6 +1,6 @@
 # Training Data Format
 
-There are two types of training data formats used as input for the training programs in this project. One is for behavioral cloning, and the other is for offline reinforcement learning. The former is the format obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The latter is the format obtained by converting annotation data in the former format using (TO BE IMPLEMENTED).
+There are two types of training data formats used as input for the training programs in this project. One is for behavioral cloning (a.k.a. supervised learning), and the other is for offline reinforcement learning. The former is the format obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The latter is the format obtained by converting annotation data in the former format using (TO BE IMPLEMENTED).
 
 ## Training Data Format for Behavioral Cloning
 
@@ -316,3 +316,9 @@ In each line with 8 tab-separated field is as follows:
 ```
 
 In each line with 8 tab-separated fields, the first 4 fields (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 3 fields represent the result of the round and the game, i.e., the score delta in the round, the final rank and score at the game end.
+
+## Notes on Training Data
+
+All the learning programs in this project assume that training data may be very huge. This includes the possibility that the training data will not fit in main memory (not GPU memory) or even on disk. Therefore, the learning programs do not put whole the training data into memory at the start time, but access the training data sequentially from the beginning. This way, the learning programs consume very little main memory, no matter how large training data is. The learning programs also support the case where training data is compressed using gzip or bzip2. If the file name of training data ends with ".gz" or ".bz2", the learning programs automatically decompress the training data as they read it.
+
+On the other hand, there is a downside to always accessing training data sequentially from the beginning, i.e., users need to shuffle training data before inputting them to a learning program. In particular, it is strongly discouraged to input annotated data created by [annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) into learning programs without shuffling. This is because, in annotated data created using [annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation), the annotations for each round are clustered together in a certain part of training data, and it is quite likely for very similar training samples to appear in a certain mini-batch of training. In general, training samples in machine learning are assumed to be independent and identically distributed (i.i.d.), and it is best to avoid such a bias in training samples.
