@@ -4,9 +4,9 @@ There are two types of training data formats used as input for the training prog
 
 ## Training Data Format for Behavioral Cloning
 
-Roughly speaking, the _training data format for behavioral cloning_ represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a _decision-making point_), the actual action taken by the player in that point, and the results of the round and game where that point appears.
+Roughly speaking, the _training data format for behavioral cloning_ represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
 
-In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 7 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 3 columns represent the situation of a decision-making point, the next 2 columns represent the actual action taken by the player on that point, and the final column represents the round and game results.
+In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 7 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 3 columns represent the situation of a decision-making point, the next 2 columns represent the actual action taken by the player at that point, and the final column represents the round and game results.
 
 ### Common Conventions
 
@@ -25,7 +25,7 @@ Each player, of course there are four players in a 4-player mahjong game, is dis
 
 #### Relative Seat (Relseat)
 
-There are cases where the relative positions of two players need to be represented. For example, complete information about a pon includes information about who melds the pon and who discards the melded tile. In such a case, one information is represented by a seat index, and the other information is represented by the position relative to the former.
+There are cases where the relative positions of two players need to be represented. For example, complete information about a pon (peng, 碰, ポン) includes information about who melds the pon and who discards the melded tile. In such a case, one information is represented by a seat index, and the other information is represented by the position relative to the former.
 
 | Relseat | Meaning                                         |
 |---------|-------------------------------------------------|
@@ -46,7 +46,7 @@ The type of a tile is represented by an integer from 0 to 36, inclusive.
 
 #### Tile'
 
-There is no need to distinguish between black and red tiles of certain kinds to indicate a type of closed kong. In such a case, the 34 types of tiles excluding red ones are represented by integers from 0 to 33, inclusive.
+There is no need to distinguish between black and red tiles of certain kinds to indicate a type of closed kong (an gang, 暗槓). In such a case, the 34 types of tiles excluding red ones are represented by integers from 0 to 33, inclusive.
 
 | Tile    | Value       |
 |---------|-------------|
@@ -68,7 +68,7 @@ The grade (段位) is represented by integers from 0 to 15, inclusive.
 | 雀聖1~3 | `12` ~ `14` |
 | 魂天    | `15`        |
 
-#### Chow (Chi)
+#### Chow (Chi, 吃, チー)
 
 Chows are represented by integers from 0 to 89, inclusive.
 
@@ -107,7 +107,7 @@ Chows are represented by integers from 0 to 89, inclusive.
 | `30` ~ `59` | Likewise for Circle tiles (筒子)                      |
 | `60` ~ `89` | Likewise for Bamboo tiles (索子)                      |
 
-#### Pon (Peng)
+#### Pon (Peng, 碰, ポン)
 
 Pons are represented by integers from 0 to 39, inclusive.
 
@@ -156,11 +156,11 @@ Pons are represented by integers from 0 to 39, inclusive.
 
 ### 0th Field: Game UUID
 
-The 0th field is the game UUID, which uniquely identifies the game in which the decision-making point appears. This field is for debugging purposes only and is not used for learning at all.
+The 0th field is the game UUID, which uniquely identifies the game in which the decision-making point appears. This field is for debugging purposes only and is not used for training at all.
 
 ### 1st Field: Sparse Features
 
-The 1st field consists of _sparse features_. All the elements in this field are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to learning models. The meaning of each integer is as follows.
+The 1st field consists of *sparse features*. All the elements in this field are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
 
 | Title                                                    | Value                                                | Note                            |
 |----------------------------------------------------------|------------------------------------------------------|---------------------------------|
@@ -223,7 +223,7 @@ The following is how a tile in the hand is represented:
 
 ### 2nd Field: Numeric Features
 
-The 2nd field consists of _numeric features_. This field consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to learning models. The meaning of each element is as follows.
+The 2nd field consists of _numeric features_. This field consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
 
 | Element Index  | Explanation                                                  |
 |----------------|--------------------------------------------------------------|
@@ -236,7 +236,7 @@ The 2nd field consists of _numeric features_. This field consists of exactly 6 e
 
 ### 3rd Field: Progression Features
 
-The 3rd field consists of _progression features_. This field represents a sequence of non-negative integers. Each integer stands for some event in a round of a game. The order of the integers in the sequence directly represents the order in which the events occurred until the decision-making point. These integers are used as indices for embeddings, which are finally used as a part of inputs to learning models. Note, however, that positional encoding must be applied to the embeddings if they are to be used as a part of inputs to models such as ones using transformer, which erase the positional/order information of the input embeddings. The meaning of each integer is as follows.
+The 3rd field consists of _progression features_. This field represents a sequence of non-negative integers. Each integer stands for some event in a round of a game. The order of the integers in the sequence directly represents the order in which the events occurred until the decision-making point. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. Note, however, that positional encoding must be applied to the embeddings if they are to be used as a part of inputs to models such as ones using transformer, which erase the positional/order information of the input embeddings. The meaning of each integer is as follows.
 
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
@@ -293,13 +293,13 @@ The 6th field consists of some aspects of the final result of the round and game
 
 ## Training Data Format for Offline Reinforcement Learning
 
-Roughly speaking, the *training data format for offline reinforcement learning* consists of a set of either quadraples (*s*, *a*, *s*', *o*) or triplets (*s*, *a*, *o*), which represent state transitions from a decision-making point to either the next consecutive decision-making point or the "terminal state" of the round.
+Roughly speaking, the *training data format for offline reinforcement learning* consists of a set of either quadraples (*s*, *a*, *s*', *o*) or triplets (*s*, *a*, *o*), which represent state transitions from a decision-making point to either the next consecutive decision-making point or the "terminal state" of the game.
 
-In the former, (*s*, *a*, *s*', *o*), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each round for any given player. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player. *o* is the result of the round.
+In the former, (*s*, *a*, *s*', *o*), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each game for any given player. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player. *o* is the result of the round.
 
-In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision-making point from the perspective of a player in each round. Note that (*s*, *a*, *o*) represents the last decision-making point "from the perspective of a player", so there exist four (*s*, *a*, *o*) in each round of a 4-player mahjong game. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each round, where *a* is the last action taken by the player in that round. *o* is the result of the round and the game.
+In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision-making point from the perspective of a player in each game. Note that (*s*, *a*, *o*) represents the last decision-making point "from the perspective of a player", so there exist four (*s*, *a*, *o*) in each game of a 4-player mahjong. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each game, where *a* is the last action taken by the player in that game. *o* is the result of the round and the game.
 
-Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the round is represented by one text line. Each line is tab-separated into either 10 or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. Lines with 8 tab-separated fields are annotations of state transitions from a decision-making point to the terminal state of the round.
+Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the game is represented by one text line. Each line is tab-separated into either 10 or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. Lines with 8 tab-separated fields are annotations of state transitions from a decision-making point to the terminal state of the game.
 
 Each line with 10 tab-separated fields is as follows:
 
@@ -319,6 +319,6 @@ In each line with 8 tab-separated fields, the first 4 fields (SPARSE FEATURES, N
 
 ## Notes on Training Data
 
-All the learning programs in this project assume that training data may be very huge. This includes the possibility that the training data will not fit in main memory (not GPU memory) or even on disk. Therefore, the learning programs do not put whole the training data into memory at the start time, but access the training data sequentially from the beginning. This way, the learning programs consume very little main memory, no matter how large training data is. The learning programs also support the case where training data is compressed using gzip or bzip2. If the file name of training data ends with ".gz" or ".bz2", the learning programs automatically decompress the training data as they read it.
+All the learning programs in this project assume that training data may be very huge. This includes the possibility that the training data will not fit in main memory (not GPU memory) or even on disk. Therefore, the learning programs do not put whole the training data into memory at the start time, but access the training data sequentially from the beginning as needed. This way, the learning programs consume very little main memory, no matter how large training data is. The learning programs also support the case where training data is compressed using gzip or bzip2. If the file name of training data ends with ".gz" or ".bz2", the learning programs automatically decompress the training data as they read it.
 
 On the other hand, there is a downside to always accessing training data sequentially from the beginning, i.e., users need to shuffle training data before inputting them to a learning program. In particular, it is strongly discouraged to input annotated data created by [annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) into learning programs without shuffling. This is because, in annotated data created using [annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation), the annotations for each round are clustered together in a certain part of training data, and it is quite likely for very similar training samples to appear in a certain mini-batch of training. In general, training samples in machine learning are assumed to be independent and identically distributed (i.i.d.), and it is best to avoid such a bias in training samples.
