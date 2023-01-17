@@ -1,4 +1,4 @@
-The training programs in this project support learning with multiple GPUs. For this purpose, [`torchrun`](https://pytorch.org/docs/stable/elastic/run.html) is used. If the command to run a training program using a single GPU is as follows
+The learning programs in this project support training with multiple GPUs. For this purpose, [`torchrun`](https://pytorch.org/docs/stable/elastic/run.html) is used. If the command to run a learning program using a single GPU is as follows
 
 ```
 $ docker run ..... image-name python3 -m path.to.module OPTIONS...
