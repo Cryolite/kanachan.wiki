@@ -59,14 +59,14 @@ There is no need to distinguish between black and red tiles of certain kinds to 
 
 The grade (段位) is represented by integers from 0 to 15, inclusive.
 
-| Grade   | Value       |
-|---------|-------------|
-| 初心1~3 | `0` ~ `2`   |
-| 雀士1~3 | `3` ~ `5`   |
-| 雀傑1~3 | `6` ~ `8`   |
-| 雀豪1~3 | `9` ~ `11`  |
-| 雀聖1~3 | `12` ~ `14` |
-| 魂天    | `15`        |
+| Grade             | Value       |
+|-------------------|-------------|
+| Novice (初心) 1~3 | `0` ~ `2`   |
+| Adept (雀士) 1~3  | `3` ~ `5`   |
+| Expert (雀傑) 1~3 | `6` ~ `8`   |
+| Master (雀豪) 1~3 | `9` ~ `11`  |
+| Saint (雀聖) 1~3  | `12` ~ `14` |
+| Celestial (魂天)  | `15`        |
 
 #### Chow (Chi, 吃, チー)
 
