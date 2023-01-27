@@ -1,6 +1,6 @@
 # Training Data Format
 
-There are two types of training data formats used as input for the training programs in this project. One is for behavioral cloning (a.k.a. supervised learning), and the other is for offline reinforcement learning. The former is the format obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The latter is the format obtained by converting annotation data in the former format using (TO BE IMPLEMENTED).
+There are two types of training data formats used as input for the learning programs in this project. One is for behavioral cloning (a.k.a. supervised learning), and the other is for offline reinforcement learning. The former is the format obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The latter is the format obtained by converting annotation data in the former format using (TO BE IMPLEMENTED).
 
 ## Training Data Format for Behavioral Cloning
 
