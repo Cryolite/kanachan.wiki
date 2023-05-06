@@ -1,4 +1,4 @@
-In all the training programs for reinforcement learning of this repository, users can set up a Python program called a *reward plug-in*, which allows for extremely flexible design of rewards in reinforcement learning. Reward is one of the most important elements in determining the direction of the model in reinforcement learning. The fact that users can flexibly design rewards means that they essentially have the freedom to determine the direction of the model in reinforcement learning.
+In all the training programs for reinforcement learning of this repository, users can set up a Python source code called a *reward plug-in*, which allows for extremely flexible design of rewards in reinforcement learning. Reward is one of the most important elements in determining the direction of the model in reinforcement learning. The fact that users can flexibly design rewards means that they essentially have the freedom to determine the direction of the model in reinforcement learning.
 
 The only requirement for a reward plug-in is to define the `get_reward` function with the following signature:
 
