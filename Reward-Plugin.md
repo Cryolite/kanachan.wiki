@@ -1,4 +1,4 @@
-In all the training programs for reinforcement learning of this repository, users can set up a Python source code called a *reward plug-in*, which allows for extremely flexible design of rewards in reinforcement learning. Reward is one of the most important elements in determining the direction of the model in reinforcement learning. The fact that users can flexibly design rewards means that they essentially have the freedom to determine the direction of the model in reinforcement learning.
+In all the training programs for reinforcement learning of this repository, users MUST set up a Python source code called a *reward plug-in*, which allows for extremely flexible design of rewards in reinforcement learning. Reward is one of the most important elements in determining the direction of the model in reinforcement learning. The fact that users can flexibly design rewards means that they essentially have the freedom to determine the direction of the model in reinforcement learning.
 
 The only requirement for a reward plug-in is to define the `get_reward` function with the following signature:
 
@@ -26,4 +26,4 @@ This function is called in the reinforcement learning training program for each 
 
 - `game_score`: the score at the end of the game if the function is called at the end of a game, `None` otherwise.
 
-The return value of the function must be a non-negative real number, representing the reward at each state transition.
+The return value of the function MUST be a real number, representing the reward at each state transition.
