@@ -1,8 +1,8 @@
 # Training Data Format
 
-There are two types of training data formats used as input for the learning programs in this project. One is for behavioral cloning (a.k.a. supervised learning), and the other is for offline reinforcement learning. The former is the format obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The latter is the format obtained by converting annotation data in the former format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program).
+There are three formats of training data for the learning programs of this project. One is for behavior cloning (BC, a.k.a. supervised learning), one is for offline reinforcement learning (offline RL), and the last one is for predicting something from the situation of a given round. The first format can be obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The second one can be obtained by converting the annotated data of the first format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program). The last one can be obtained by converting the annotated data of the first format using (TODO).
 
-## Training Data Format for Behavioral Cloning
+## Training Data Format for Behavioral Cloning (BC)
 
 Roughly speaking, the _training data format for behavioral cloning_ represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
 
@@ -10,7 +10,7 @@ In this format, the annotation of a decision-making point is represented by one 
 
 ### Common Conventions
 
-Before explaining the details of each field in an annotation, the following explains the conventions used in annotations.
+Before explaining the details of each element in an annotation, the following explains the conventions used in annotations.
 
 #### Seat
 
@@ -154,13 +154,13 @@ Pons are represented by integers from 0 to 39, inclusive.
 | `38`  | (6z, 6z, 6z)                                         |
 | `39`  | (7z, 7z, 7z)                                         |
 
-### 0th Field: Game UUID
+### 0th Column: Game UUID
 
-The 0th field is the game UUID, which uniquely identifies the game in which the decision-making point appears. This field is for debugging purposes only and is not used for training at all.
+The 0th column consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This column is for debugging purposes only and is not used for training at all.
 
-### 1st Field: Sparse Features
+### 1st Column: Sparse Features
 
-The 1st field consists of *sparse features*. All the elements in this field are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
+The 1st column consists of *sparse features*. All the elements in this column are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
 
 | Title                                                    | Value                                                | Note                            |
 |----------------------------------------------------------|------------------------------------------------------|---------------------------------|
@@ -187,39 +187,39 @@ The following is how a tile in the hand is represented:
 
 | Tile                    | Value |
 |-------------------------|-------|
-| Red 5m                  | 337 |
-| First 1m                | 338 |
-| Second 2m               | 339 |
-| Third 1m                | 340 |
-| Fourth 1m               | 341 |
-| First 2m                | 342 |
-| .....                   | ... |
-| First black 5m          | 354 |
-| Second black 5m         | 355 |
-| Third black 5m          | 356 |
-| First 6m                | 357 |
-| .....                   | ... |
-| Fourth 9m               | 372 |
-| Red 5p                  | 373 |
-| First 1p                | 374 |
-| .....                   | ... |
-| Red 5s                  | 409 |
-| First 1s                | 410 |
-| .....                   | ... |
-| Fourth 9s               | 446 |
-| First East              | 445 |
-| Second East             | 446 |
-| Third East              | 447 |
-| Fourth East             | 448 |
-| First South             | 449 |
-| .....                   | ... |
-| First White Dragon (白) | 461 |
-| .....                   | ... |
-| Fourth Red Dragon (中)  | 472 |
+| Red 5m                  | 337   |
+| First 1m                | 338   |
+| Second 2m               | 339   |
+| Third 1m                | 340   |
+| Fourth 1m               | 341   |
+| First 2m                | 342   |
+| .....                   | ...   |
+| First black 5m          | 354   |
+| Second black 5m         | 355   |
+| Third black 5m          | 356   |
+| First 6m                | 357   |
+| .....                   | ...   |
+| Fourth 9m               | 372   |
+| Red 5p                  | 373   |
+| First 1p                | 374   |
+| .....                   | ...   |
+| Red 5s                  | 409   |
+| First 1s                | 410   |
+| .....                   | ...   |
+| Fourth 9s               | 446   |
+| First East              | 445   |
+| Second East             | 446   |
+| Third East              | 447   |
+| Fourth East             | 448   |
+| First South             | 449   |
+| .....                   | ...   |
+| First White Dragon (白) | 461   |
+| .....                   | ...   |
+| Fourth Red Dragon (中)  | 472   |
 
-### 2nd Field: Numeric Features
+### 2nd Column: Numeric Features
 
-The 2nd field consists of _numeric features_. This field consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
+The 2nd column consists of *numeric features*. This column consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
 
 | Element Index  | Explanation                                                  |
 |----------------|--------------------------------------------------------------|
@@ -230,9 +230,9 @@ The 2nd field consists of _numeric features_. This field consists of exactly 6 e
 | 4              | The score of the player at the seat `2`                      |
 | 5              | The score of the player at the seat `3`                      |
 
-### 3rd Field: Progression Features
+### 3rd Column: Progression Features
 
-The 3rd field consists of _progression features_. This field represents a sequence of non-negative integers. Each integer stands for some event in a round of a game. The order of the integers in the sequence directly represents the order in which the events occurred until the decision-making point. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. Note, however, that positional encoding must be applied to the embeddings if they are to be used as a part of inputs to models such as ones using transformer, which erase the positional/order information of the input embeddings. The meaning of each integer is as follows.
+The 3rd column consists of _progression features_. This column represents a sequence of non-negative integers. Each integer stands for some event in a round of a game. The order of the integers in the sequence directly represents the order in which the events occurred until the decision-making point. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. Note, however, that positional encoding must be applied to the embeddings if they are to be used as a part of inputs to models such as ones using transformer, which erase the positional/order information of the input embeddings. The meaning of each integer is as follows.
 
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
@@ -245,9 +245,9 @@ The 3rd field consists of _progression features_. This field represents a sequen
 | Jia Gang (加槓)        | `2017` ~ `2164` | `2017 + seat * 37 + tile`                 |
 | &lt;PADDING&gt;        | `2165`          | (does not appear in annotation)           |
 
-### 4th Field: Possible Actions
+### 4th Column: Candidate Features
 
-The 4th field consists of all the possible actions at that decision-making point. They are called _candidate features_ (or simply `candidates`).
+The 4th column consists of all the possible actions at that decision-making point. They are called _candidate features_ (or simply _candidates_).
 
 | Type of Actions              | Value         | Note                                                                      |
 |------------------------------|---------------|---------------------------------------------------------------------------|
@@ -264,13 +264,13 @@ The 4th field consists of all the possible actions at that decision-making point
 | &lt;VALUE&gt;                | `546`         | (does not appear in annotation)                                           |
 | &lt;PADDING&gt;              | `547`         | (does not appear in annotation)                                           |
 
-### 5th Field: Actual Action
+### 5th Column: Actual Action
 
-The 5th field indicates the actual action chosen by the player (indicated by **Seat**) at that decision-making point. This field is the index to one of the possible actions enumerated in the 4th field.
+The 5th column indicates the actual action chosen by the player (indicated by **Seat**) at that decision-making point. This column is the index to one of the possible actions enumerated in the 4th column.
 
-### 6th field: Round Summary
+### 6th Column: Round Summary
 
-The 6th field indicates the summary of the round where the decision-making point appears. This field consists of a maximum of 3 elements, which are delimited by commas. This column consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), no-left-tile, or Liuju Manguan (流し満貫) by multiple players.
+The 6th column indicates the summary of the round where the decision-making point appears. This column consists of a maximum of 7 elements. This column consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
 
 | Value | Explanation |
 |-------|-------------|
@@ -305,9 +305,9 @@ The 6th field indicates the summary of the round where the decision-making point
 | `28`  | Interruption of the game                                                                            |
 | `29`  | &lt;PADDING&gt; (does not appear in annotation)                                                     |
 
-### 7th Field: Results
+### 7th Column: Results
 
-The 7th column represents the result of the round where the decision-making point appears and the result of the game. This field consists of exactly 12 elements.
+The 7th column represents the result of the round where the decision-making point appears and the result of the game. This column consists of exactly 12 elements.
 
 | Element Index  | Explanation                                            |
 |----------------|--------------------------------------------------------|
@@ -324,9 +324,9 @@ The 7th column represents the result of the round where the decision-making poin
 | 10             | End-of-game score of the player at the seat `2`        |
 | 11             | End-of-game score of the player at the seat `3`        |
 
-## Training Data Format for Offline Reinforcement Learning
+## Training Data Format for Offline Reinforcement Learning (Offline RL)
 
-Roughly speaking, the *training data format for offline reinforcement learning* consists of a set of triplets (*s*, *a*, *s*') or (*s*, *a*, *o*), which represent state transitions from a decision-making point to either the next consecutive decision-making point or the "terminal state" of the game.
+Roughly speaking, the _training data format for offline reinforcement learning_ consists of a set of triplets (*s*, *a*, *s*') or (*s*, *a*, *o*), which represent state transitions from a decision-making point to either the next consecutive decision-making point or the "terminal state" of the game.
 
 In the former, (*s*, *a*, *s*'), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each game for any given player. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player.
 
@@ -349,6 +349,51 @@ In each line with 7 tab-separated field is as follows:
 ```
 
 In each line with 7 tab-separated fields, the first 4 fields (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 2 fields represent the result of the game, i.e., the final rank and score at the game end.
+
+# Training Data Format for Round
+
+### 0th Column: Game UUID
+
+### 1st Column: Sparse Features
+
+The 1st column consists of *sparse features*. All the elements in this column are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
+
+| Title                                                    | Value                                                | Note                            |
+|----------------------------------------------------------|------------------------------------------------------|---------------------------------|
+| Room                                                     | `0`: Bronze Room (銅の間)<br/>`1`: Silver Room (銀の間)<br/>`2`: Gold Room (金の間)<br/>`3`: Jade Room (玉の間)<br/>`4`: Throne Room (王座の間) ||
+| Game Style                                               | `5`: quarter-length game (dong feng zhan, 東風戦)<br/>`6`: half-length game (ban zhuang zhan, 半荘戦) ||
+| Grade of the player at the seat `0`                      | `7` ~ `22`                                           | `7 + grade`                     |
+| Grade of the player at the seat `1`                      | `23` ~ `38`                                          | `23 + grade`                    |
+| Grade of the player at the seat `2`                      | `39` ~ `54`                                          | `39 + grade`                    |
+| Grade of the player at the seat `3`                      | `55` ~ `70`                                          | `55 + grade`                    |
+| Game Wind (Chang, 場)                                    | `71`: East (東場)<br/>`72`: South (南場)<br/>`73`: West (西場) |                        |
+| Round (Ju, 局)                                           | `74` ~ `77`                                          | `74 + round`                    |
+
+### 2nd Column: Numeric Features
+
+The 2nd column consists of *numeric features*. This field consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
+
+| Element Index  | Explanation                                                  |
+|----------------|--------------------------------------------------------------|
+| 0              | The number of counter sticks (ben chang, 本場)               |
+| 1              | The number of riichi deposits (供託本数)                      |
+| 2              | The beginning-of-round score of the player at the seat `0`   |
+| 3              | The beginning-of-round score of the player at the seat `1`   |
+| 4              | The beginning-of-round score of the player at the seat `2`   |
+| 5              | The beginning-of-round score of the player at the seat `3`   |
+
+### 3rd Column: Result
+
+| Element Index | Explanation                                         |
+|---------------|-----------------------------------------------------|
+| 0             | The round score delta of the player at the seat `0` |
+| 1             | The round score delta of the player at the seat `1` |
+| 2             | The round score delta of the player at the seat `2` |
+| 3             | The round score delta of the player at the seat `3` |
+| 4             | The end-of-game score of the player at the seat `0` |
+| 5             | The end-of-game score of the player at the seat `1` |
+| 6             | The end-of-game score of the player at the seat `2` |
+| 7             | The end-of-game score of the player at the seat `3` |
 
 # Notes on Training Data
 
