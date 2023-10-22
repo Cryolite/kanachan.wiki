@@ -1,18 +1,12 @@
 # Training Data Format
 
-There are three formats of training data for the learning programs of this project. One is for behavior cloning (BC, a.k.a. supervised learning), one is for offline reinforcement learning (offline RL), and the last one is for predicting something from the situation of a given round. The first format can be obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The second one can be obtained by converting the annotated data of the first format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program). The last one can be obtained by converting the annotated data of the first format using (TODO).
+There are three formats of training data for the learning programs of this project. One is for supervised learning (SL), one is for offline reinforcement learning (offline RL), and the last one is for predicting something from the situation of a given round. The first format can be obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The second one can be obtained by converting the annotated data of the first format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program). The last one can be obtained by converting the annotated data of the first format using (TODO).
 
-## Training Data Format for Behavioral Cloning (BC)
+## Common Conventions
 
-Roughly speaking, the _training data format for behavioral cloning_ represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
+Before explaining the details of annotations, the following explains the conventions used in annotations.
 
-In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 4 columns represent the situation of a decision-making point, the next column represents the actual action taken by the player at that point, and the final two columns represent the round and game results.
-
-### Common Conventions
-
-Before explaining the details of each element in an annotation, the following explains the conventions used in annotations.
-
-#### Seat
+### Seat
 
 Each player, of course there are four players in a 4-player mahjong game, is distinguished by the notion of "seat"; the 0th seat is the dealer (zhuang jia, 荘家) of the start of a game (qi jia, 起家), the 1st seat the right next to the 0th seat (xia jia of qi jia, 起家の下家), the 2nd seat the one across from the 0th seat (dui mian of qi jia, 起家の対面), and the 3rd seat the left next to the 0th seat (shang jia of qi jia, 起家の上家).
 
@@ -23,7 +17,7 @@ Each player, of course there are four players in a 4-player mahjong game, is dis
 | `2`  | the one across from the 0th seat  |
 | `3`  | the left next to the 0th seat     |
 
-#### Relative Seat (Relseat)
+### Relative Seat (Relseat)
 
 There are cases where the relative positions of two players need to be represented. For example, complete information about a pon (peng, 碰, ポン) includes information about who melds the pon and who discards the melded tile. In such a case, one information is represented by a seat index, and the other information is represented by the position relative to the former.
 
@@ -33,7 +27,7 @@ There are cases where the relative positions of two players need to be represent
 | `1`     | the player across from the player of interest   |
 | `2`     | the player left next to the player of interest  |
 
-#### Tile
+### Tile
 
 The type of a tile is represented by an integer from 0 to 36, inclusive.
 
@@ -44,7 +38,7 @@ The type of a tile is represented by an integer from 0 to 36, inclusive.
 | 0s ~ 9s | `20` ~ `29` |
 | 1z ~ 7z | `30` ~ `36` |
 
-#### Tile'
+### Tile'
 
 There is no need to distinguish between black and red tiles of certain kinds to indicate a type of closed kong (an gang, 暗槓). In such a case, the 34 types of tiles excluding red ones are represented by integers from 0 to 33, inclusive.
 
@@ -55,7 +49,7 @@ There is no need to distinguish between black and red tiles of certain kinds to 
 | 1s ~ 9s | `18` ~ `26` |
 | 1z ~ 7z | `27` ~ `33` |
 
-#### Grade
+### Grade
 
 The grade (段位) is represented by integers from 0 to 15, inclusive.
 
@@ -68,7 +62,7 @@ The grade (段位) is represented by integers from 0 to 15, inclusive.
 | Saint (雀聖) 1~3  | `12` ~ `14` |
 | Celestial (魂天)  | `15`        |
 
-#### Chow (Chi, 吃, チー)
+### Chow (Chi, 吃, チー)
 
 Chows are represented by integers from 0 to 89, inclusive.
 
@@ -107,7 +101,7 @@ Chows are represented by integers from 0 to 89, inclusive.
 | `30` ~ `59` | Likewise for Circle tiles (筒子)                      |
 | `60` ~ `89` | Likewise for Bamboo tiles (索子)                      |
 
-#### Pon (Peng, 碰, ポン)
+### Pon (Peng, 碰, ポン)
 
 Pons are represented by integers from 0 to 39, inclusive.
 
@@ -153,6 +147,12 @@ Pons are represented by integers from 0 to 39, inclusive.
 | `37`  | (5z, 5z, 5z)                                         |
 | `38`  | (6z, 6z, 6z)                                         |
 | `39`  | (7z, 7z, 7z)                                         |
+
+## Training Data Format for Supervised Learning (SL)
+
+Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
+
+In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 4 columns represent the situation of a decision-making point, the next column represents the actual action taken by the player at that point, and the final two columns represent the round and game results.
 
 ### 0th Column: Game UUID
 
@@ -350,7 +350,7 @@ In each line with 7 tab-separated field is as follows:
 
 In each line with 7 tab-separated fields, the first 4 fields (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 2 fields represent the result of the game, i.e., the final rank and score at the game end.
 
-# Training Data Format for Round
+## Training Data Format for Round
 
 ### 0th Column: Game UUID
 
@@ -371,16 +371,16 @@ The 1st column consists of *sparse features*. All the elements in this column ar
 
 ### 2nd Column: Numeric Features
 
-The 2nd column consists of *numeric features*. This field consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
+The 2nd column consists of *numeric features*. This field consists of exactly 6 elements. The numbers in this column are all at the very beginning of the round. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
 
-| Element Index  | Explanation                                                  |
-|----------------|--------------------------------------------------------------|
-| 0              | The number of counter sticks (ben chang, 本場)               |
-| 1              | The number of riichi deposits (供託本数)                      |
-| 2              | The beginning-of-round score of the player at the seat `0`   |
-| 3              | The beginning-of-round score of the player at the seat `1`   |
-| 4              | The beginning-of-round score of the player at the seat `2`   |
-| 5              | The beginning-of-round score of the player at the seat `3`   |
+| Element Index  | Explanation                                                       |
+|----------------|-------------------------------------------------------------------|
+| 0              | The beginning-of-round number of counter sticks (ben chang, 本場) |
+| 1              | The number of riichi deposits (供託本数)                           |
+| 2              | The beginning-of-round score of the player at the seat `0`        |
+| 3              | The beginning-of-round score of the player at the seat `1`        |
+| 4              | The beginning-of-round score of the player at the seat `2`        |
+| 5              | The beginning-of-round score of the player at the seat `3`        |
 
 ### 3rd Column: Result
 
