@@ -1,4 +1,4 @@
-I recommend using Docker to build, install, and utilize this repository. The reason for this recommendation is that using Docker allows you to use the repository without needing to change the environment and settings of the entire system. However, there may be reasons why you cannot or do not wish to use Docker, and in such cases, you might want to build and install the repository in your local environment. This article describes how to build and install this repository in your local environment.
+It is recommended to use Docker to build, install, and utilize this repository. The reason for this recommendation is that using Docker allows you to use the repository without needing to change the environment and settings of the entire system. However, there may be reasons why you cannot or do not wish to use Docker, and in such cases, you might want to build and install the repository in your local environment. This article describes how to build and install this repository in your local environment.
 
 # 1. Install CUDA 12.1
 
@@ -28,7 +28,7 @@ $ git checkout 'https://github.com/Cryolite/kanachan.git'
 Execute the following command with the top-level directory of this repository as the current directory.
 
 ```sh
-kanachan$ bin/install /PATH/TO/VIRTUAL_ENVIRONMENT_DIR
+kanachan$ bin/install.sh /PATH/TO/VIRTUAL_ENVIRONMENT_DIR
 ```
 
 Note that this process does not involve changes to the environment and settings of the entire system. Therefore, it can be executed with your user account, and the installation destination will be within the permissions of your account.
