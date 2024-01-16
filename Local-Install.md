@@ -20,7 +20,7 @@ At least, the following packages are necessary. Install them according to the sp
 # 3. Checkout This Repository
 
 ```sh
-$ git checkout 'https://github.com/Cryolite/kanachan.git'
+git checkout 'https://github.com/Cryolite/kanachan.git'
 ```
 
 # 4. Run Installation Script
@@ -28,7 +28,7 @@ $ git checkout 'https://github.com/Cryolite/kanachan.git'
 Execute the following command with the top-level directory of this repository as the current directory.
 
 ```sh
-kanachan$ bin/install.sh /PATH/TO/VIRTUAL_ENVIRONMENT_DIR
+bin/install.sh /PATH/TO/VIRTUAL_ENVIRONMENT_DIR
 ```
 
 Note that this process does not involve changes to the environment and settings of the entire system. Therefore, it can be executed with your user account, and the installation destination will be within the permissions of your account.
@@ -38,11 +38,11 @@ Note that this process does not involve changes to the environment and settings 
 To use this repository, it is necessary to execute the following command to modify the shell environment settings.
 
 ```sh
-$ source /PATH/TO/VIRTUAL_ENVIRONMENT_DIR/bin/activate
+source /PATH/TO/VIRTUAL_ENVIRONMENT_DIR/bin/activate
 ```
 
 To revert the changes to the shell settings made by the above step, execute the following command.
 
 ```sh
-$ deactivate
+deactivate
 ```
