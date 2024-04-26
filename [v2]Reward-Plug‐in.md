@@ -285,7 +285,7 @@ The code template shown above can be instantiated with the following examples:
 - Top: `_REWARD_BY_RANKING = [1.0, -1.0, -1.0, -1.0]`
 - Top two: `_REWARD_BY_RANKING = [1.0, 1.0, -1.0, -1.0]`
 - Tenhou, Tokujo-taku, Half-length Game, 6-dan (天鳳，特上卓，東南戦，六段): `_REWARD_BY_RANKING = [75.0, 30.0, 0.0, -120.0]`
-- MahjongSoul, Throne Room, Half-length Game, Celestial (雀魂，王座の間，東南戦，魂天): `_REWARD_BY_RANKING = [1.0, 0.4, -0.4, -1.0]`
+- MahjongSoul, Throne Room, Half-length Game, Celestial (雀魂，王座の間，半荘戦，魂天): `_REWARD_BY_RANKING = [1.0, 0.4, -0.4, -1.0]`
 
 ### End-of-Game Ranking + Raw Points
 
