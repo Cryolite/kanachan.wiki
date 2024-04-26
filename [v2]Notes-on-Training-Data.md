@@ -1,25 +1,25 @@
 # Training Data Format
 
-There are three formats of training data for the learning programs of this project. One is for supervised learning (SL), one is for offline reinforcement learning (offline RL), and the last one is for predicting something from the situation of a given round. The first format can be obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The second one can be obtained by converting the annotated data of the first format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program). The last one can be obtained by converting the annotated data of the first format using (TODO).
+There are three formats of training data available for the training programs in this repository: one for supervised learning (SL), one for offline reinforcement learning (offline RL), and one for predicting specific outcomes based on the initial or final state of a given round. The first format can be obtained by converting Mahjong Soul game records using [`cryolite/kanachan.annotate`](https://github.com/Cryolite/kanachan/tree/main/src/annotation). The second format can be derived by transforming the annotated data in the first format using [`bin/annotate4rl/annotate4rl.py`](https://github.com/Cryolite/kanachan/tree/feature/iql-qv/bin/annotate4rl#annotate4rlpy-python-program). The last format can be obtained by converting the annotated data in the first format using (TODO).
 
 ## Common Conventions
 
-Before explaining the details of annotations, the following explains the conventions used in annotations.
+Before detailing the training data formats, the following subsections explain the conventions used in these formats.
 
 ### Seat
 
-Each player, of course there are four players in a 4-player mahjong game, is distinguished by the notion of "seat"; the 0th seat is the dealer (zhuang jia, 荘家) of the start of a game (qi jia, 起家), the 1st seat the right next to the 0th seat (xia jia of qi jia, 起家の下家), the 2nd seat the one across from the 0th seat (dui mian of qi jia, 起家の対面), and the 3rd seat the left next to the 0th seat (shang jia of qi jia, 起家の上家).
+Each player, of course there are four players in a 4-player mahjong game, is distinguished by the notion of "seat". The 0th seat is the dealer (zhuang jia, 荘家) at the start of a game, also known as the qi jia (起家). The 1st seat is the right next to the 0th seat, or xia jia of qi jia (起家の下家) in other words. The 2nd seat is the one across from the 0th seat, or dui mian of qi jia (起家の対面) in other words. The 3rd seat is the left next to the 0th seat, or shang jia of qi jia (起家の上家) in other words.
 
 | Seat | Meaning                           |
 |------|-----------------------------------|
-| `0`  | the dealer of the start of a game |
+| `0`  | the dealer at the start of a game |
 | `1`  | the right next to the 0th seat    |
 | `2`  | the one across from the 0th seat  |
 | `3`  | the left next to the 0th seat     |
 
 ### Relative Seat (Relseat)
 
-There are cases where the relative positions of two players need to be represented. For example, complete information about a pon (peng, 碰, ポン) includes information about who melds the pon and who discards the melded tile. In such a case, one information is represented by a seat index, and the other information is represented by the position relative to the former.
+There are cases where it is necessary to represent the relative positions of two players. For example, complete information about a pon (peng, 碰, ポン) includes details about who melds the pon and who discards the melded tile. In such cases, one piece of information is represented by a seat index, and the other is represented by the position relative to the former.
 
 | Relseat | Meaning                                         |
 |---------|-------------------------------------------------|
@@ -29,42 +29,42 @@ There are cases where the relative positions of two players need to be represent
 
 ### Tile
 
-The type of a tile is represented by an integer from 0 to 36, inclusive.
+The type of a tile is represented by an integer from `0` to `36`, inclusive.
 
 | Tile    | Value       |
 |---------|-------------|
-| 0m ~ 9m | `0` ~ `9`   |
+| 0m ~ 9m |  `0` ~  `9` |
 | 0p ~ 9p | `10` ~ `19` |
 | 0s ~ 9s | `20` ~ `29` |
 | 1z ~ 7z | `30` ~ `36` |
 
 ### Tile'
 
-There is no need to distinguish between black and red tiles of certain kinds to indicate a type of closed kong (an gang, 暗槓). In such a case, the 34 types of tiles excluding red ones are represented by integers from 0 to 33, inclusive.
+There is no need to distinguish between black and red tiles of certain kinds to indicate a type of closed kong (an gang, 暗槓). In such a case, the 34 types of tiles excluding red ones are represented by integers from `0` to `33`, inclusive.
 
 | Tile    | Value       |
 |---------|-------------|
-| 1m ~ 9m | `0` ~ `8`   |
-| 1p ~ 9p | `9` ~ `17`  |
+| 1m ~ 9m |  `0` ~  `8` |
+| 1p ~ 9p |  `9` ~ `17` |
 | 1s ~ 9s | `18` ~ `26` |
 | 1z ~ 7z | `27` ~ `33` |
 
 ### Grade
 
-The grade (段位) is represented by integers from 0 to 15, inclusive.
+The grade (段位) is represented by integers from `0` to `15`, inclusive.
 
 | Grade             | Value       |
 |-------------------|-------------|
-| Novice (初心) 1~3 | `0` ~ `2`   |
-| Adept (雀士) 1~3  | `3` ~ `5`   |
-| Expert (雀傑) 1~3 | `6` ~ `8`   |
-| Master (雀豪) 1~3 | `9` ~ `11`  |
+| Novice (初心) 1~3 |  `0` ~  `2` |
+| Adept (雀士) 1~3  |  `3` ~  `5` |
+| Expert (雀傑) 1~3 |  `6` ~  `8` |
+| Master (雀豪) 1~3 |  `9` ~ `11` |
 | Saint (雀聖) 1~3  | `12` ~ `14` |
 | Celestial (魂天)  | `15`        |
 
 ### Chow (Chi, 吃, チー)
 
-Chows are represented by integers from 0 to 89, inclusive.
+Chows are represented by integers from `0` to `89`, inclusive.
 
 | Value       | Chow (The last element represents the discarded tile) |
 |-------------|-------------------------------------------------------|
@@ -103,7 +103,7 @@ Chows are represented by integers from 0 to 89, inclusive.
 
 ### Pon (Peng, 碰, ポン)
 
-Pons are represented by integers from 0 to 39, inclusive.
+Pons are represented by integers from `0` to `39`, inclusive.
 
 | Value | Pon (The last element represents the discarded tile) |
 |-------|------------------------------------------------------|
@@ -148,40 +148,36 @@ Pons are represented by integers from 0 to 39, inclusive.
 | `38`  | (6z, 6z, 6z)                                         |
 | `39`  | (7z, 7z, 7z)                                         |
 
-## Training Data Format for Supervised Learning (SL)
+## State Features
 
-Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
+In this document, a *state* refers to either the very beginning of a particular round of a game, the very end of a particular round of a game, or a decision-making point for a player. *Features* of a state refer to various pieces of information related to that state. Features of a state can be divided into four categories: "sparse features," "numeric features," "progression features," and "candidate features." *Sparse features* are categorical data related to the state, cannot be interpreted numerically, and do not pertain to the game progression up to that state. *Numeric features* are data related to the state that can be interpreted numerically, and do not pertain to the game progression up to that state. *Progression features* are data related to the game progression leading up to that state. *Candidate features*, or simply *candidates*, are defined only if the state is a decision-making point and consist of all possible actions that can be chosen at that point.
 
-In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 4 columns represent the situation of a decision-making point, the next column represents the actual action taken by the player at that point, and the final two columns represent the round and game results.
+The following will describe the specifications of state features.
 
-### 0th Column: Game UUID
+### Sparse Features
 
-The 0th column consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This column is for debugging purposes only and is not used for training at all.
+All sparse features are an non-negative integers. The meaning of each integer is as follows.
 
-### 1st Column: Sparse Features
-
-The 1st column consists of *sparse features*. All the elements in this column are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
-
-| Title                                                    | Value                                                | Note                            |
-|----------------------------------------------------------|------------------------------------------------------|---------------------------------|
-| Room                                                     | `0`: Bronze Room (銅の間)<br/>`1`: Silver Room (銀の間)<br/>`2`: Gold Room (金の間)<br/>`3`: Jade Room (玉の間)<br/>`4`: Throne Room (王座の間) ||
-| Game Style                                               | `5`: quarter-length game (dong feng zhan, 東風戦)<br/>`6`: half-length game (ban zhuang zhan, 半荘戦) ||
-| Grade of the player at the seat `0`                      | `7` ~ `22`                                           | `7 + grade`                     |
-| Grade of the player at the seat `1`                      | `23` ~ `38`                                          | `23 + grade`                    |
-| Grade of the player at the seat `2`                      | `39` ~ `54`                                          | `39 + grade`                    |
-| Grade of the player at the seat `3`                      | `55` ~ `70`                                          | `55 + grade`                    |
-| Seat                                                     | `71` ~ `74`                                          | `71 + seat`                     |
-| Game Wind (Chang, 場)                                    | `75`: East (東場)<br/>`76`: South (南場)<br/>`77`: West (西場) |                        |
-| Round (Ju, 局)                                           | `78` ~ `81`                                          | `78 + round`                    |
-| # of Left Tiles to Draw                                  | `82` ~ `151`                                         | `82 + (# of left tiles)`        |
-| Dora Indicator                                           | `152` ~ `188`                                        | `152 + tile`                    |
-| 2nd Dora Indicator                                       | `189` ~ `225`                                        | optional, `189 + tile`          |
-| 3rd Dora Indicator                                       | `226` ~ `262`                                        | optional, `226 + tile`          |
-| 4th Dora Indicator                                       | `263` ~ `299`                                        | optional, `263 + tile`          |
-| 5th Dora Indicator                                       | `300` ~ `336`                                        | optional, `300 + tile`          |
-| Hand (shou pai, 手牌)                                    | `337` ~ `472`                                        | (combination, see below)        |
-| Drawn Tile (zimo pai, 自摸牌)                            | `473` ~ `509`                                        | optional, `473 + tile`          |
-| &lt;PADDING&gt;                                          | `510`                                                | (does not appear in annotation) |
+| Title                               | Value                                                | Note                            |
+|-------------------------------------|------------------------------------------------------|---------------------------------|
+| Room                                | `0`: Bronze Room (銅の間)<br/>`1`: Silver Room (銀の間)<br/>`2`: Gold Room (金の間)<br/>`3`: Jade Room (玉の間)<br/>`4`: Throne Room (王座の間) ||
+| Game Style                          | `5`: quarter-length game (dong feng zhan, 東風戦)<br/>`6`: half-length game (ban zhuang zhan, 半荘戦) ||
+| Grade of the player at the seat `0` | `7` ~ `22`                                           | `7 + grade`                     |
+| Grade of the player at the seat `1` | `23` ~ `38`                                          | `23 + grade`                    |
+| Grade of the player at the seat `2` | `39` ~ `54`                                          | `39 + grade`                    |
+| Grade of the player at the seat `3` | `55` ~ `70`                                          | `55 + grade`                    |
+| Seat                                | `71` ~ `74`                                          | `71 + seat`                     |
+| Game Wind (Chang, 場)               | `75`: East (東場)<br/>`76`: South (南場)<br/>`77`: West (西場) |                        |
+| Round (Ju, 局)                      | `78` ~ `81`                                          | `78 + round`                    |
+| # of Left Tiles to Draw             | `82` ~ `151`                                         | `82 + (# of left tiles)`        |
+| Dora Indicator                      | `152` ~ `188`                                        | `152 + tile`                    |
+| 2nd Dora Indicator                  | `189` ~ `225`                                        | optional, `189 + tile`          |
+| 3rd Dora Indicator                  | `226` ~ `262`                                        | optional, `226 + tile`          |
+| 4th Dora Indicator                  | `263` ~ `299`                                        | optional, `263 + tile`          |
+| 5th Dora Indicator                  | `300` ~ `336`                                        | optional, `300 + tile`          |
+| Hand (shou pai, 手牌)               | `337` ~ `472`                                        | (combination, see below)        |
+| Drawn Tile (zimo pai, 自摸牌)       | `473` ~ `509`                                        | optional, `473 + tile`          |
+| &lt;PADDING&gt;                     | `510`                                                | (used for padding)              |
 
 The following is how a tile in the hand is represented:
 
@@ -217,22 +213,22 @@ The following is how a tile in the hand is represented:
 | .....                   | ...   |
 | Fourth Red Dragon (中)  | 472   |
 
-### 2nd Column: Numeric Features
+### Numeric Features
 
-The 2nd column consists of *numeric features*. This column consists of exactly 6 elements. These features are numerically meaningful and directly used as a part of inputs to models. The meaning of each element is as follows.
+All numeric features are an non-negative integers. The meaning of each integer is as follows.
 
-| Element Index  | Explanation                                                  |
-|----------------|--------------------------------------------------------------|
-| 0              | The number of counter sticks (ben chang, 本場)               |
-| 1              | The number of riichi deposits (供託本数)                      |
-| 2              | The score of the player at the seat `0`                      |
-| 3              | The score of the player at the seat `1`                      |
-| 4              | The score of the player at the seat `2`                      |
-| 5              | The score of the player at the seat `3`                      |
+| Element Index | Explanation                                    |
+|---------------|------------------------------------------------|
+| 0             | The number of counter sticks (ben chang, 本場) |
+| 1             | The number of riichi deposits (供託本数)       |
+| 2             | The score of the player at the seat `0`        |
+| 3             | The score of the player at the seat `1`        |
+| 4             | The score of the player at the seat `2`        |
+| 5             | The score of the player at the seat `3`        |
 
-### 3rd Column: Progression Features
+### Progression Features
 
-The 3rd column consists of _progression features_. This column represents a sequence of non-negative integers. Each integer stands for some event in a round of a game. The order of the integers in the sequence directly represents the order in which the events occurred until the decision-making point. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. Note, however, that positional encoding must be applied to the embeddings if they are to be used as a part of inputs to models such as ones using transformer, which erase the positional/order information of the input embeddings. The meaning of each integer is as follows.
+All progression features are non-negative integers. These represent the sequence of discards and meldings made from the start of each round to the state in question, arranged in the order they occurred. The meaning of each integer is as follows.
 
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
@@ -243,11 +239,11 @@ The 3rd column consists of _progression features_. This column represents a sequ
 | Da Ming Gang (大明槓)  | `1437` ~ `1880` | `1437 + seat * 111 + relseat * 37 + tile` |
 | An Gang (暗槓)         | `1881` ~ `2016` | `1881 + seat * 34 + tile'`                |
 | Jia Gang (加槓)        | `2017` ~ `2164` | `2017 + seat * 37 + tile`                 |
-| &lt;PADDING&gt;        | `2165`          | (does not appear in annotation)           |
+| &lt;PADDING&gt;        | `2165`          | (used for padding)                        |
 
-### 4th Column: Candidate Features
+### Candidate Features
 
-The 4th column consists of all the possible actions at that decision-making point. They are called _candidate features_ (or simply _candidates_).
+All candidate features (or simply candidates) are an non-negative integers. The meaning of each integer is as follows.
 
 | Type of Actions              | Value         | Note                                                                      |
 |------------------------------|---------------|---------------------------------------------------------------------------|
@@ -261,23 +257,48 @@ The 4th column consists of all the possible actions at that decision-making poin
 | Pon, (peng, ポン, 碰)        | `312` ~ `431` | `312 + relseat * 40 + peng`                                               |
 | Da Ming Gang (大明槓)        | `432` ~ `542` | Represented by the discarded tile.<br/>`432 + relseat * 37 + tile`        |
 | Rong (栄和)                  | `543` ~ `545` | `543`: from xia jia (下家から)<br/>`544`: from dui mian (対面から)<br/>`545`: from shang Jia (上家から) |
-| &lt;VALUE&gt;                | `546`         | (does not appear in annotation)                                           |
-| &lt;PADDING&gt;              | `547`         | (does not appear in annotation)                                           |
+| &lt;PADDING&gt;              | `546`         | (does not appear in annotation)                                           |
+
+## Training Data Format for Supervised Learning (SL)
+
+Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
+
+In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 4 columns represent the [state features](#state-features) of a decision-making point, the next column represents the actual action taken by the player at that point, and the final two columns represent the round and game results.
+
+### 0th Column: Game UUID
+
+The 0th column consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This column is for debugging purposes only and is not used for training at all.
+
+### 1st Column: Sparse Features
+
+The 1st column consists of the [sparse features](#sparse-features) of the decision-making point.
+
+### 2nd Column: Numeric Features
+
+The 2nd column consists of the [numeric features](#numeric-features) of the decision-making point.
+
+### 3rd Column: Progression Features
+
+The 3rd column consists of the [progression features](#progression-features) of the decision-making point.
+
+### 4th Column: Candidate Features
+
+The 4th column consists of the [candidate features](#candidate-features) of the decision-making point.
 
 ### 5th Column: Actual Action
 
-The 5th column indicates the actual action chosen by the player (indicated by **Seat**) at that decision-making point. This column is the index to one of the possible actions enumerated in the 4th column.
+The 5th column indicates the actual action chosen by the player (indicated by **Seat**) at the decision-making point. This column is the index to one of the possible actions enumerated in the 4th column.
 
 ### 6th Column: Round Summary
 
 The 6th column indicates the summary of the round where the decision-making point appears. This column consists of a maximum of 7 elements. This column consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
 
-| Value | Explanation |
-|-------|-------------|
-| `0`   | Win of the player at the seat `0` by drawing a tile (席`0`の自摸和)                                 |
-| `1`   | Win of the player at the seat `1` by drawing a tile (席`1`の自摸和)                                 |
-| `2`   | Win of the player at the seat `2` by drawing a tile (席`2`の自摸和)                                 |
-| `3`   | Win of the player at the seat `3` by drawing a tile (席`3`の自摸和)                                 |
+| Value | Explanation                                                                                          |
+|-------|------------------------------------------------------------------------------------------------------|
+| `0`   | Win of the player at the seat `0` by drawing a tile (席`0`の自摸和)                                  |
+| `1`   | Win of the player at the seat `1` by drawing a tile (席`1`の自摸和)                                  |
+| `2`   | Win of the player at the seat `2` by drawing a tile (席`2`の自摸和)                                  |
+| `3`   | Win of the player at the seat `3` by drawing a tile (席`3`の自摸和)                                  |
 | `4`   | Win of the player at the seat `0` by dealt-in by the player at the seat `1` (席`1`から席`0`への放銃) |
 | `5`   | Win of the player at the seat `0` by dealt-in by the player at the seat `2` (席`2`から席`0`への放銃) |
 | `6`   | Win of the player at the seat `0` by dealt-in by the player at the seat `3` (席`3`から席`0`への放銃) |
@@ -290,20 +311,20 @@ The 6th column indicates the summary of the round where the decision-making poin
 | `13`  | Win of the player at the seat `3` by dealt-in by the player at the seat `0` (席`0`から席`3`への放銃) |
 | `14`  | Win of the player at the seat `3` by dealt-in by the player at the seat `1` (席`1`から席`3`への放銃) |
 | `15`  | Win of the player at the seat `3` by dealt-in by the player at the seat `2` (席`2`から席`3`への放銃) |
-| `16`  | No left tile without any ready hand of the player at the seat `0` (席`0`の不聴を伴う荒牌平局)         |
-| `17`  | No left tile with a ready hand of the player at the seat `0` (席`0`の聴牌を伴う荒牌平局)              |
-| `18`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `0`                            |
-| `19`  | No left tile without any ready hand of the player at the seat `1` (席`1`の不聴を伴う荒牌平局)         |
-| `20`  | No left tile with a ready hand of the player at the seat `1` (席`1`の聴牌を伴う荒牌平局)              |
-| `21`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `1`                            |
-| `22`  | No left tile without any ready hand of the player at the seat `2` (席`2`の不聴を伴う荒牌平局)         |
-| `23`  | No left tile with a ready hand of the player at the seat `2` (席`2`の聴牌を伴う荒牌平局)              |
-| `24`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `2`                            |
-| `25`  | No left tile without any ready hand of the player at the seat `3` (席`3`の不聴を伴う荒牌平局)         |
-| `26`  | No left tile with a ready hand of the player at the seat `3` (席`3`の聴牌を伴う荒牌平局)              |
-| `27`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `3`                            |
-| `28`  | Interruption of the game                                                                            |
-| `29`  | &lt;PADDING&gt; (does not appear in annotation)                                                     |
+| `16`  | No left tile without any ready hand of the player at the seat `0` (席`0`の不聴を伴う荒牌平局)        |
+| `17`  | No left tile with a ready hand of the player at the seat `0` (席`0`の聴牌を伴う荒牌平局)             |
+| `18`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `0`                             |
+| `19`  | No left tile without any ready hand of the player at the seat `1` (席`1`の不聴を伴う荒牌平局)        |
+| `20`  | No left tile with a ready hand of the player at the seat `1` (席`1`の聴牌を伴う荒牌平局)             |
+| `21`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `1`                             |
+| `22`  | No left tile without any ready hand of the player at the seat `2` (席`2`の不聴を伴う荒牌平局)        |
+| `23`  | No left tile with a ready hand of the player at the seat `2` (席`2`の聴牌を伴う荒牌平局)             |
+| `24`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `2`                             |
+| `25`  | No left tile without any ready hand of the player at the seat `3` (席`3`の不聴を伴う荒牌平局)        |
+| `26`  | No left tile with a ready hand of the player at the seat `3` (席`3`の聴牌を伴う荒牌平局)             |
+| `27`  | No left tile with Liuju Manguan (流し満貫) by the player at the seat `3`                             |
+| `28`  | Interruption of the game                                                                             |
+| `29`  | &lt;PADDING&gt; (does not appear in annotation)                                                      |
 
 ### 7th Column: Results
 
