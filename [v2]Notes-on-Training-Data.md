@@ -332,18 +332,20 @@ The 7th column represents the result of the round where the decision-making poin
 
 | Element Index  | Explanation                                            |
 |----------------|--------------------------------------------------------|
-| 0              | Round delta of the score of the player at the seat `0` |
-| 1              | Round delta of the score of the player at the seat `1` |
-| 2              | Round delta of the score of the player at the seat `2` |
-| 3              | Round delta of the score of the player at the seat `3` |
-| 4              | End-of-round score of the player at the seat `0`       |
-| 5              | End-of-round score of the player at the seat `1`       |
-| 6              | End-of-round score of the player at the seat `2`       |
-| 7              | End-of-round score of the player at the seat `3`       |
-| 8              | End-of-game score of the player at the seat `0`        |
-| 9              | End-of-game score of the player at the seat `1`        |
-| 10             | End-of-game score of the player at the seat `2`        |
-| 11             | End-of-game score of the player at the seat `3`        |
+|  0             | Round delta of the score of the player at the seat `0` |
+|  1             | Round delta of the score of the player at the seat `1` |
+|  2             | Round delta of the score of the player at the seat `2` |
+|  3             | Round delta of the score of the player at the seat `3` |
+|  4             | End-of-round number of counter sticks                  |
+|  5             | End-of-round number of riichi deposits                 |
+|  6             | End-of-round score of the player at the seat `0`       |
+|  7             | End-of-round score of the player at the seat `1`       |
+|  8             | End-of-round score of the player at the seat `2`       |
+|  9             | End-of-round score of the player at the seat `3`       |
+| 10             | End-of-game score of the player at the seat `0`        |
+| 11             | End-of-game score of the player at the seat `1`        |
+| 12             | End-of-game score of the player at the seat `2`        |
+| 13             | End-of-game score of the player at the seat `3`        |
 
 ## Training Data Format for Offline Reinforcement Learning (Offline RL)
 
