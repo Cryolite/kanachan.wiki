@@ -286,35 +286,35 @@ All candidate features (or simply candidates) are an non-negative integers. The 
 
 Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
 
-In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first column is for debugging purposes only, the next 4 columns represent the [state features](#state-features) of a decision-making point, the next column represents the actual action taken by the player at that point, and the final two columns represent the round and game results.
+In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first field is for debugging purposes only, the next 4 fields represent the [state features](#state-features) of a decision-making point, the next field represents the actual action taken by the player at that point, and the final two fields represent the round and game results.
 
-### 0th Column: Game UUID
+### 0th Field: Game UUID
 
-The 0th column consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This column is for debugging purposes only and is not used for training at all.
+The 0th field consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This field is for debugging purposes only and is not used for training at all.
 
-### 1st Column: Sparse Features
+### 1st Field: Sparse Features
 
-The 1st column consists of the [sparse features](#sparse-features) of the decision-making point.
+The 1st field consists of the [sparse features](#sparse-features) of the decision-making point.
 
-### 2nd Column: Numeric Features
+### 2nd Field: Numeric Features
 
-The 2nd column consists of the [numeric features](#numeric-features) of the decision-making point.
+The 2nd field consists of the [numeric features](#numeric-features) of the decision-making point.
 
-### 3rd Column: Progression Features
+### 3rd Field: Progression Features
 
-The 3rd column consists of the [progression features](#progression-features) of the decision-making point.
+The 3rd field consists of the [progression features](#progression-features) of the decision-making point.
 
-### 4th Column: Candidate Features
+### 4th Field: Candidate Features
 
-The 4th column consists of the [candidate features](#candidate-features) of the decision-making point.
+The 4th field consists of the [candidate features](#candidate-features) of the decision-making point.
 
-### 5th Column: Actual Action
+### 5th Field: Actual Action
 
-The 5th column indicates the actual action chosen by the player (indicated by **Seat**) at the decision-making point. This column is the index to one of the possible actions enumerated in the 4th column.
+The 5th field indicates the actual action chosen by the player (indicated by **Seat**) at the decision-making point. This field is the index to one of the possible actions enumerated in the 4th field.
 
-### 6th Column: Round Summary
+### 6th Field: Round Summary
 
-The 6th column indicates the summary of the round where the decision-making point appears. This column consists of a maximum of 7 elements. This column consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
+The 6th field indicates the summary of the round where the decision-making point appears. This field consists of a maximum of 7 elements. This field consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
 
 | Value | Explanation                                                                                          |
 |-------|------------------------------------------------------------------------------------------------------|
@@ -349,9 +349,9 @@ The 6th column indicates the summary of the round where the decision-making poin
 | `28`  | Interruption of the game                                                                             |
 | `29`  | &lt;PADDING&gt; (does not appear in annotation)                                                      |
 
-### 7th Column: Results
+### 7th Field: Results
 
-The 7th column represents the result of the round where the decision-making point appears and the result of the game. This column consists of exactly 12 elements.
+The 7th field represents the result of the round where the decision-making point appears and the result of the game. This field consists of exactly 14 elements.
 
 | Element Index  | Explanation                                            |
 |----------------|--------------------------------------------------------|
@@ -378,23 +378,91 @@ In the former, (*s*, *a*, *s*'), *s* and *s*' represent the situation at two con
 
 In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision-making point from the perspective of a player in each game. Note that (*s*, *a*, *o*) represents the last decision-making point "from the perspective of a player", so there exist four (*s*, *a*, *o*) in each game of a 4-player mahjong. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each game, where *a* is the last action taken by the player in that game. *o* is the result of the game.
 
-Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the game is represented by one text line. Each line is tab-separated into either 9 or 7 fields, and each field is in turn comma-separated into elements. Lines with 9 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. Lines with 7 tab-separated fields are annotations of state transitions from a decision-making point to the terminal state of the game.
+Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the game is represented by one text line. Each line is tab-separated into either 10, 12, or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. In these cases, the former decision-making point is not the last one for a player in a round. Lines with 12 tab-separated fields are annotations of state transitions from the last decision-making point for a player in a round to the next consecutive (and thus beginning-of-round) decision-making point. Lines with 8 tab-separated fields are annotations of state transitions from the last decision-making point for a player in a game to the terminal state of the game.
 
-Each line with 9 tab-separated fields is as follows:
+### Format for Lines with 10 Tab-Separated Fields
 
-```
-(FIRST SPARSE FEATURES)\t(FIRST NUMERIC FEATURES)\t(FIRST PROGRESSION FEATURES)\t(FIRST OPTION FEATURES)\t(ACTION INDEX)\t(SECOND SPARSE FEATURES)\t(SECOND NUMERIC FEATURES)\t(SECOND PROGRESSION FEATURES)\t(SECOND OPTION FEATURES)
-```
+This format represents the transition between two consecutive states from the perspective of a player, where the former state is not the player's final state in any round.
 
-In each line with 9 tab-separated fields, the first 4 fields (FIRST SPARSE FEATURES, FIRST NUMERIC FEATURES, FIRST PROGRESSION FEATURES, and FIRST OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition, the next 4 fields (SECOND SPARSE FEATURES, SECOND NUMERIC FEATURES, SECOND PROGRESSION FEATURES, and SECOND OPTION FEATURES) represent the situation of the decision making point after the transition.
+#### 0th Field: Game UUID
 
-In each line with 7 tab-separated field is as follows:
+The 0th field consists of the game UUID, which uniquely identifies the game in which the transition appears. This field is for debugging purposes only and is not used for training at all.
 
-```
-(SPARSE FEATURES)\t(NUMERIC FEATURES)\t(PROGRESSION FEATURES)\t(OPTION FEATURES)\t(ACTION INDEX)\t(GAME RANK)\t(GAME SCORE)
-```
+#### 1st Field: Sparse Features of Former State
 
-In each line with 7 tab-separated fields, the first 4 fields (SPARSE FEATURES, NUMERIC FEATURES, PROGRESSION FEATURES, and OPTION FEATURES) represent the situation of the decision-making point before the transition, the next field (ACTION INDEX) represents the action taken by the player causing the transition to the terminal state, and the final 2 fields represent the result of the game, i.e., the final rank and score at the game end.
+The 1st field consists of the [sparse features](#sparse-features) of the former state.
+
+#### 2nd Field: Numeric Features of Former State
+
+The 2nd field consists of the [numeric features](#numeric-features) of the former state.
+
+#### 3rd Field: Progression Features of Former State
+
+The 3rd field consists of the [progression features](#progression-features) of the former state.
+
+#### 4th Field: Candidate Features of Former State
+
+The 4th field consists of the [candidate features](#candidate-features) of the former state.
+
+#### 5th Field: Actual Action Taken at Former State
+
+The 5th field indicates the actual action chosen by the player at the former state. This field is the index to one of the possible actions enumerated in the 4th field.
+
+#### 6th Field: Sparse Features of Latter State
+
+The 6th field consists of the [sparse features](#sparse-features) of the latter state.
+
+#### 7th Field: Numeric Features of Latter State
+
+The 7th field consists of the [numeric features](#numeric-features) of the latter state.
+
+#### 8th Field: Progression Features of Latter State
+
+The 8th field consists of the [progression features](#progression-features) of the latter state.
+
+#### 9th Field: Candidate Features of Latter State
+
+The 9th field consists of the [candidate features](#candidate-features) of the latter state.
+
+### Format for Lines with 12 Tab-separated Fields
+
+This format represents the transition between two consecutive states from the perspective of a player, where the former state is the player's final state in a round but not at the end of a game. In addition to the fields explained in the [Format for Lines with 10 Tab-Separated Fields](#format-for-lines-with-10-tab-separated-fields) section, the following two fields are appened.
+
+#### 10th Field: Round Summary
+
+The 10th field indicates the summary of the round where the transition appears. The meaning of the elements in this field is identical to that in the [6th Field: Round Summary](#6th-field-round-summary) section.
+
+#### 11th Field: Round Result
+
+The 11th field represents the result of the round where the transition appears. This field consists of exactly 10 elements.
+
+| Element Index  | Explanation                                            |
+|----------------|--------------------------------------------------------|
+|  0             | Round delta of the score of the player at the seat `0` |
+|  1             | Round delta of the score of the player at the seat `1` |
+|  2             | Round delta of the score of the player at the seat `2` |
+|  3             | Round delta of the score of the player at the seat `3` |
+|  4             | End-of-round number of counter sticks                  |
+|  5             | End-of-round number of riichi deposits                 |
+|  6             | End-of-round score of the player at the seat `0`       |
+|  7             | End-of-round score of the player at the seat `1`       |
+|  8             | End-of-round score of the player at the seat `2`       |
+|  9             | End-of-round score of the player at the seat `3`       |
+
+### Format for Lines with 8 Tab-separated Fields
+
+This format represents the transition from the player's end-of-game state to the "terminal" state. The first six fields (from the 0th field to the 5th field) are identical to the first six fields of [Format for Lines with 10 Tab-Separated Fields](#format-for-lines-with-10-tab-separated-fields). The remaining two fields are as follows.
+
+#### 6th Field: Round Summary
+
+The 6th field indicates the summary of the round where the transition appears. The meaning of the elements in this field is identical to that in the [6th Field: Round Summary](#6th-field-round-summary) section.
+
+#### 7th Field: Results
+
+The 7th field represents the results of the round and the game where the transition appears. The meaning of the element in this field is identical to that in the [7th Field: Results](#7th-field-results) section.
+
+> [!note]
+> In most cases, the elements from the 6th to the 9th (each player's score after settlement in the round where a player's final action in the game occurred) agrees with those from the 10th to the 13th (each player's score after settlement at the end of a game). However, there are very rare cases where it does not hold. A typical example is when a game ends without a player having any turn in the final round. In this case, the player's last action in the game is not in the final round of the game, so the elements from the 6th to the 9th and those from the 10th to the 13th will differ. To cover this exceptional case, this field has the elements from the 10th to 13th.
 
 ## Training Data Format for Round
 
