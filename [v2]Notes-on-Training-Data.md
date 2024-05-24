@@ -181,37 +181,60 @@ All sparse features are an non-negative integers. The meaning of each integer is
 
 The following is how a tile in the hand is represented:
 
-| Tile                    | Value |
-|-------------------------|-------|
-| Red 5m                  | 337   |
-| First 1m                | 338   |
-| Second 2m               | 339   |
-| Third 1m                | 340   |
-| Fourth 1m               | 341   |
-| First 2m                | 342   |
-| .....                   | ...   |
-| First black 5m          | 354   |
-| Second black 5m         | 355   |
-| Third black 5m          | 356   |
-| First 6m                | 357   |
-| .....                   | ...   |
-| Fourth 9m               | 372   |
-| Red 5p                  | 373   |
-| First 1p                | 374   |
-| .....                   | ...   |
-| Red 5s                  | 409   |
-| First 1s                | 410   |
-| .....                   | ...   |
-| Fourth 9s               | 446   |
-| First East              | 445   |
-| Second East             | 446   |
-| Third East              | 447   |
-| Fourth East             | 448   |
-| First South             | 449   |
-| .....                   | ...   |
-| First White Dragon (白) | 461   |
-| .....                   | ...   |
-| Fourth Red Dragon (中)  | 472   |
+| Tile                                     | Value |
+|------------------------------------------|-------|
+| Red 5m                                   | 337   |
+| First 1m                                 | 338   |
+| Second 1m                                | 339   |
+| Third 1m                                 | 340   |
+| Fourth 1m                                | 341   |
+| First 2m                                 | 342   |
+| Second 2m                                | 343   |
+| Third 2m                                 | 344   |
+| Fourth 2m                                | 345   |
+| First 3m                                 | 346   |
+| Second 3m                                | 347   |
+| Third 3m                                 | 348   |
+| Fourth 3m                                | 349   |
+| First 4m                                 | 350   |
+| Second 4m                                | 351   |
+| Third 4m                                 | 352   |
+| Fourth 4m                                | 353   |
+| First black 5m                           | 354   |
+| Second black 5m                          | 355   |
+| Third black 5m                           | 356   |
+| First 6m                                 | 357   |
+| Second 6m                                | 358   |
+| Third 6m                                 | 359   |
+| Fourth 6m                                | 360   |
+| First 7m                                 | 361   |
+| Second 7m                                | 362   |
+| Third 7m                                 | 363   |
+| Fourth 7m                                | 364   |
+| First 8m                                 | 365   |
+| Second 8m                                | 366   |
+| Third 8m                                 | 367   |
+| Fourth 8m                                | 368   |
+| First 9m                                 | 369   |
+| Second 9m                                | 370   |
+| Third 9m                                 | 371   |
+| Fourth 9m                                | 372   |
+| Red 5p                                   | 373   |
+| First 1p                                 | 374   |
+| ..... (Likewise for Circle tiles (筒子)) | ...   |
+| Red 5s                                   | 409   |
+| First 1s                                 | 410   |
+| ..... (Likewise for Bamboo tiles (索子)) | ...   |
+| Fourth 9s                                | 446   |
+| First East                               | 445   |
+| Second East                              | 446   |
+| Third East                               | 447   |
+| Fourth East                              | 448   |
+| First South                              | 449   |
+| .....                                    | ...   |
+| First White Dragon (白)                  | 461   |
+| .....                                    | ...   |
+| Fourth Red Dragon (中)                   | 472   |
 
 ### Numeric Features
 
