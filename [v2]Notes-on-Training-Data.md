@@ -424,7 +424,7 @@ The 8th field consists of the [progression features](#progression-features) of t
 
 The 9th field consists of the [candidate features](#candidate-features) of the latter state.
 
-### Format for Lines with 12 Tab-separated Fields
+### Format for Lines with 12 Tab-Separated Fields
 
 This format represents the transition between two consecutive states from the perspective of a player, where the former state is the player's final state in a round but not at the end of a game. In addition to the fields explained in the [Format for Lines with 10 Tab-Separated Fields](#format-for-lines-with-10-tab-separated-fields) section, the following two fields are appened.
 
@@ -449,7 +449,7 @@ The 11th field represents the result of the round where the transition appears. 
 |  8             | End-of-round score of the player at the seat `2`       |
 |  9             | End-of-round score of the player at the seat `3`       |
 
-### Format for Lines with 8 Tab-separated Fields
+### Format for Lines with 8 Tab-Separated Fields
 
 This format represents the transition from the player's end-of-game state to the "terminal" state. The first six fields (from the 0th field to the 5th field) are identical to the first six fields of [Format for Lines with 10 Tab-Separated Fields](#format-for-lines-with-10-tab-separated-fields). The remaining two fields are as follows.
 
