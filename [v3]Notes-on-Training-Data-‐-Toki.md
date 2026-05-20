@@ -18,32 +18,33 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 
 ## Action Feature
 
-| Title                       | Values              | Note                |
-|-----------------------------|---------------------|---------------------|
-| Tile Discard (打牌)         | `TYPE-MOQIE-LIQI-3` | `TYPE = TILE`       |
-| An Gang (暗槓)              | `TYPE-2-2-3`        | `TYPE = 37 + TILE'` |
-| Jia Gang (加槓)             | `TYPE-2-2-3`        | `TYPE = 71 + TILE`  |
-| Zimo Hu (自摸和)            | `108-2-2-3`         |                     |
-| Jiu Zhong Jiu Pai (九種九牌) | `109-2-2-3`         |                     |
-| Skip                        | `110-2-2-3`         |                     |
-| Chii                        | `TYPE-2-2-2`        | `TYPE = 111 + CHII` |
-| Pon                         | `TYPE-2-2-FROM`     | `TYPE = 201 + PON`  |
-| Da Ming Gang (大明槓)        | `TYPE-2-2-FROM`     | `TYPE = 241 + TILE` |
-| Rong                        | `278-2-2-FROM`      |                     |
+| Title                       | Values                | Note                |
+|-----------------------------|-----------------------|---------------------|
+| Tile Discard (打牌)         | `TYPE-MOQIE-RIICHI-3` | `TYPE = TILE`       |
+| An Gang (暗槓)              | `TYPE-2-2-3`          | `TYPE = 37 + TILE'` |
+| Jia Gang (加槓)             | `TYPE-2-2-3`          | `TYPE = 71 + TILE`  |
+| Zimo Hu (自摸和)            | `108-2-2-3`           |                     |
+| Jiu Zhong Jiu Pai (九種九牌) | `109-2-2-3`           |                     |
+| Skip                        | `110-2-2-3`           |                     |
+| Chii                        | `TYPE-2-2-2`          | `TYPE = 111 + CHII` |
+| Pon                         | `TYPE-2-2-FROM`       | `TYPE = 201 + PON`  |
+| Da Ming Gang (大明槓)        | `TYPE-2-2-FROM`       | `TYPE = 241 + TILE` |
+| Rong                        | `278-2-2-FROM`        |                     |
+| &lt;SENTINEL&gt;            | `279-2-2-3`           |                     |
 
 ## Future Features
 
-| Title                               | Values                    | Note                 |
-|-------------------------------------|---------------------------|----------------------|
-| Beginning of Future                 | `3-0-2-2-4`               |                      |
-| Tile Discard                        | `ACTOR-TYPE-MOQIE-LIQI-4` | `TYPE = 1 + TILE`    |
-| Chii                                | `ACTOR-TYPE-2-2-FROM`     | `TYPE = 38 + CHII`   |
-| Pon                                 | `ACTOR-TYPE-2-2-FROM`     | `TYPE = 128 + PON`   |
-| Da Ming Gang                        | `ACTOR-TYPE-2-2-FROM`     | `TYPE = 168 + TILE`  |
-| An Gang                             | `ACTOR-TYPE-2-2-4`        | `TYPE = 205 + TILE'` |
-| Jia Gang                            | `ACTOR-TYPE-2-2-4`        | `TYPE = 239 + TILE`  |
-| Tile Draw by the Player of Interest | `3-TYPE-2-2-4`            | `TYPE = 276 + TILE`  |
-| &lt;PADDING&gt;                     | `3-313-2-2-4`             |                      |
+| Title                               | Values                      | Note                 |
+|-------------------------------------|-----------------------------|----------------------|
+| Beginning of Future                 | `3-0-2-2-4`                 |                      |
+| Tile Discard                        | `ACTOR-TYPE-MOQIE-RIICHI-4` | `TYPE = 1 + TILE`    |
+| Chii                                | `ACTOR-TYPE-2-2-FROM`       | `TYPE = 38 + CHII`   |
+| Pon                                 | `ACTOR-TYPE-2-2-FROM`       | `TYPE = 128 + PON`   |
+| Da Ming Gang                        | `ACTOR-TYPE-2-2-FROM`       | `TYPE = 168 + TILE`  |
+| An Gang                             | `ACTOR-TYPE-2-2-4`          | `TYPE = 205 + TILE'` |
+| Jia Gang                            | `ACTOR-TYPE-2-2-4`          | `TYPE = 239 + TILE`  |
+| Tile Draw by the Player of Interest | `3-TYPE-2-2-4`              | `TYPE = 276 + TILE`  |
+| &lt;PADDING&gt;                     | `3-313-2-2-4`               |                      |
 
 ## Labels
 
