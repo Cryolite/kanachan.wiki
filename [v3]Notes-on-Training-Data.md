@@ -4,7 +4,7 @@ There are three formats of training data available for the training programs in 
 
 ## Common Conventions
 
-See [[v3]Notes on Training Data ‐ Common Conventions](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Conventions)
+See [[v3]Notes on Training Data ‐ Common Conventions](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Conventions).
 
 ## State Features
 
