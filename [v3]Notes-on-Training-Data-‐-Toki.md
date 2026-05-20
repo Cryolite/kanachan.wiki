@@ -4,6 +4,8 @@ See [[v3]Notes on Training Data ‐ Common Conventions](https://github.com/Cryol
 
 # Annotation Format
 
+## UUID
+
 ## Sparse (Categorical) Features
 
 See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Features#sparse-categorical-features).
