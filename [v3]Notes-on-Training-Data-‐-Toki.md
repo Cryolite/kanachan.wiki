@@ -4,21 +4,21 @@ See [[v3]Notes on Training Data ‐ Common Conventions](https://github.com/Cryol
 
 # Annotation Format
 
-## UUID
+### UUID
 
-## Sparse (Categorical) Features
+### Sparse (Categorical) Features
 
 See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Features#sparse-categorical-features).
 
-## Numeric Features
+### Numeric Features
 
 See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Features#numeric-features).
 
-## Progression (Sequential) Features
+### Progression (Sequential) Features
 
 See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite/kanachan/wiki/%5Bv3%5DNotes-on-Training-Data-%E2%80%90-Common-Features#progression-sequential-features).
 
-## Action Feature
+### Action Feature
 
 | Title                       | Values                | Note                |
 |-----------------------------|-----------------------|---------------------|
@@ -34,7 +34,7 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | Rong                        | `278-2-2-FROM`        |                     |
 | &lt;SENTINEL&gt;            | `279-2-2-3`           |                     |
 
-## Future Features
+### Future Features
 
 | Title                               | Values                      | Note                 |
 |-------------------------------------|-----------------------------|----------------------|
@@ -48,7 +48,7 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | Tile Draw by the Player of Interest | `3-TYPE-2-2-4`              | `TYPE = 276 + TILE`  |
 | &lt;PADDING&gt;                     | `3-313-2-2-4`               |                      |
 
-## Labels
+### Labels
 
 | Title                               | Value                             | Note                                                |
 |-------------------------------------|-----------------------------------|-----------------------------------------------------|
@@ -66,7 +66,7 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | Exhaustive Draw                     | `583`                             |                                                     |
 | &lt;PADDING&gt;                     | `584`                             |                                                     |
 
-## Round Summary
+### Round Summary
 
 | Field Index | Explanation                                                |
 |-------------|------------------------------------------------------------|
