@@ -56,7 +56,7 @@ The grade (段位) is represented by integers from `0` to `15`, inclusive.
 | Saint (雀聖) 1~3  | `12` ~ `14` |
 | Celestial (魂天)  | `15`        |
 
-### Chii (Chi, 吃, チー)
+# Chii (Chi, 吃, チー)
 
 Chiis are represented by integers from `0` to `89`, inclusive.
 
