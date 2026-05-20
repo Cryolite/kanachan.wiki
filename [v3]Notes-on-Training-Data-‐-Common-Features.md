@@ -108,7 +108,7 @@ All progression features are a 5-tuple of non-negative integers separated by hyp
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
 | Begging of Round       | `4-0-2-2-4`     | Always starts with this feature           |
-| Discard of Tile (打牌) | `ACTOR-TYPE-MOQIE-LIQI-4` | `TYPE = 1 + TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
+| Tile Discard (打牌)    | `ACTOR-TYPE-MOQIE-LIQI-4` | `TYPE = 1 + TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
 | Chii (Chi, チー, 吃)   | `ACTOR-TYPE-2-2-FROM`   | `TYPE = 38 + CHII` |
 | Pon (peng, ポン, 碰)   | `ACTOR-TYPE-2-2-FROM`  | `TYPE = 128 + PON`  |
 | Da Ming Gang (大明槓)  | `ACTOR-TYPE-2-2-FROM` | `TYPE = 168 + TILE`<br/>`TILE` is the discarded tile. |
@@ -141,7 +141,7 @@ All candidate features (or simply candidates) are a 4-tuple of non-negative inte
 
 | Type of Actions              | Value         | Note                                                                      |
 |------------------------------|---------------|---------------------------------------------------------------------------|
-| Discarding tile              | `TYPE-MOQIE-LIQI-3`   | `TYPE = TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
+| Tile Discard                 | `TYPE-MOQIE-LIQI-3`   | `TYPE = TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
 | An Gang (暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
 | Jia Gang (加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
 | Zimo Hu (自摸和)             | `108-2-2-3`   |                                                                            |
