@@ -151,6 +151,6 @@ All candidate features (or simply candidates) are a 4-tuple of non-negative inte
 | Pon (peng, ポン, 碰)         | `TYPE-2-2-FROM` | `TYPE = 201 + PON`                                                       |
 | Da Ming Gang (大明槓)        | `TYPE-2-2-FROM` | `TYPE = 241 + TILE`<br/>`TILE` is the discarded tile.                    |
 | Rong (栄和)                  | `278-2-2-FROM` |                                                                           |
-| &lt;PADDING&gt;              | `279-2-2-FROM` | (used for padding)                                                        |
+| &lt;PADDING&gt;              | `279-2-2-3` | (used for padding)                                                        |
 
 The meaning of `FROM` is the same as the one of progression features.
