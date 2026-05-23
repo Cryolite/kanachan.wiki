@@ -55,7 +55,7 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | Tile Discard | `74 * RIICHI + 37 * MOQIE + TILE` | `RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri) |
 | Chii                                | `148 + CHII`                      |                                                     |
 | Pon                                 | `238 + 40 * RELSEAT + PON`        |                                                     |
-| Da Ming Gang                        | `358 + 40 * RELSEAT + TILE`       | `TILE` is the discarded tile.                       |
+| Da Ming Gang                        | `358 + 37 * RELSEAT + TILE`       | `TILE` is the discarded tile.                       |
 | An Gang                             | `469 + TILE'`                     |                                                     |
 | Jia Gang                            | `503 + TILE`                      | `TILE` is the tile newly added to the existing pon. |
 | Tile Draw by the Player of Interest | `540 + TILE`                      |                                                     |
