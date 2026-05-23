@@ -46,7 +46,8 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | An Gang                             | `ACTOR-TYPE-2-2-4`          | `TYPE = 205 + TILE'` |
 | Jia Gang                            | `ACTOR-TYPE-2-2-4`          | `TYPE = 239 + TILE`  |
 | Tile Draw by the Player of Interest | `3-TYPE-2-2-4`              | `TYPE = 276 + TILE`  |
-| &lt;PADDING&gt;                     | `3-313-2-2-4`               |                      |
+| Next Dora Indicator Reveal          | `3-TYPE-2-2-4`              | `TYPE = 313 + TILE`  |
+| &lt;PADDING&gt;                     | `3-350-2-2-4`               |                      |
 
 ### Labels
 
@@ -59,12 +60,13 @@ See [[v3]Notes on Training Data ‐ Common Features](https://github.com/Cryolite
 | An Gang                             | `469 + TILE'`                     |                                                     |
 | Jia Gang                            | `503 + TILE`                      | `TILE` is the tile newly added to the existing pon. |
 | Tile Draw by the Player of Interest | `540 + TILE`                      |                                                     |
-| Next Turn of the Player of Interest | `577`                             |                                                     |
-| End of Round - Zimo Hu              | `578`                             |                                                     |
-| End of Round - Rong                 | `579 + RELSEAT`                   |                                                     |
-| End of Round - Abortive Draw        | `582`                             |                                                     |
-| Exhaustive Draw                     | `583`                             |                                                     |
-| &lt;PADDING&gt;                     | `584`                             |                                                     |
+| Next Dora Indicator Reveal          | `577 + TILE`                      |                                                     |
+| Next Turn of the Player of Interest | `614`                             |                                                     |
+| End of Round - Zimo Hu              | `615`                             |                                                     |
+| End of Round - Rong                 | `616 + RELSEAT`                   |                                                     |
+| End of Round - Abortive Draw        | `619`                             |                                                     |
+| Exhaustive Draw                     | `620`                             |                                                     |
+| &lt;PADDING&gt;                     | `621`                             |                                                     |
 
 ### Round Summary
 
