@@ -1,6 +1,6 @@
-# Sparse (Categorical) Features
+# Categorical Features
 
-All sparse features are an non-negative integers. The meaning of each integer is as follows.
+All categorical features are an non-negative integers. The meaning of each integer is as follows.
 
 | Title                               | Value                                                | Note                            |
 |-------------------------------------|------------------------------------------------------|---------------------------------|
@@ -101,19 +101,19 @@ All numeric features are an non-negative integers. The meaning of each integer i
 
 Note that the scores are ordered not by seat order, but counterclockwise starting from the player of interest in the annotation.
 
-# Progression (Sequential) Features
+# History Features
 
-All progression features are a 5-tuple of non-negative integers separated by hyphens, i.e., `ACTOR-TYPE-MOQIE-LIQI-FROM`. These represent the sequence of discards and meldings made from the start of each round to the state in question, arranged in the order they occurred. The meaning of each 5-tuple is as follows.
+All history features are a 5-tuple of non-negative integers separated by hyphens, i.e., `ACTOR-TYPE-TSUMOGIRI-RIICHI-FROM`. These represent the sequence of discards and meldings made from the start of each round to the state in question, arranged in the order they occurred. The meaning of each 5-tuple is as follows.
 
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
 | Begging of Round       | `4-0-2-2-4`     | Always starts with this feature           |
-| Tile Discard (打牌)    | `ACTOR-TYPE-MOQIE-LIQI-4` | `TYPE = 1 + TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
+| Tile Discard (打牌)    | `ACTOR-TYPE-TSUMOGIRI-RIICHI-4` | `TYPE = 1 + TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
 | Chii (Chi, チー, 吃)   | `ACTOR-TYPE-2-2-FROM`   | `TYPE = 38 + CHII` |
 | Pon (peng, ポン, 碰)   | `ACTOR-TYPE-2-2-FROM`  | `TYPE = 128 + PON`  |
-| Da Ming Gang (大明槓)  | `ACTOR-TYPE-2-2-FROM` | `TYPE = 168 + TILE`<br/>`TILE` is the discarded tile. |
-| An Gang (暗槓)         | `ACTOR-TYPE-2-2-4` | `TYPE = 205 + TILE'` |
-| Jia Gang (加槓)        | `ACTOR-TYPE-2-2-4` | `TYPE = 239 + TILE`<br/>`TILE` is the tile newly added to the existing pon. |
+| Daiminkan (open kan, 大明槓)  | `ACTOR-TYPE-2-2-FROM` | `TYPE = 168 + TILE`<br/>`TILE` is the discarded tile. |
+| Ankan (concealed kan, 暗槓)         | `ACTOR-TYPE-2-2-4` | `TYPE = 205 + TILE'` |
+| Kakan (added kan, 加槓)        | `ACTOR-TYPE-2-2-4` | `TYPE = 239 + TILE`<br/>`TILE` is the tile newly added to the existing pon. |
 | &lt;PADDING&gt;        | `4-276-2-2-4` | (used for padding) |
 
 Here, `ACTOR` has the following meaning.
@@ -130,27 +130,35 @@ In addition, `FROM` has the following meaning.
 
 | Value | Meaning                                                                                                    |
 |-------|------------------------------------------------------------------------------------------------------------|
+| 0     | The player of interest                                                                                     |
+| 1     | The player of interest’s shimocha, i.e., the player immediately after the player of interest in turn order |
+| 2     | The player of interest’s toimen, i.e., the player seated opposite the player of interest                   |
+| 3     | The player of interest's kamicha, i.e., the player immediately before the player of interest in turn order |
+| 4     | N/A (used for events other than melds, i.e., events for which the concept of "from whom" does not exist)   |
+
+# Candidate Features
+
+All candidate features (or simply candidates) are a 4-tuple of non-negative integers separated by hyphens, i.e., `TYPE-TSUMOGIRI-RIICHI-FROM`. The meaning of each 4-tuple is as follows.
+
+| Type of Actions              | Value         | Note                                                                      |
+|------------------------------|---------------|---------------------------------------------------------------------------|
+| Tile Discard                 | `TYPE-TSUMOGIRI-LIQI-3`   | `TYPE = TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
+| Ankan (concealed kan, 暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
+| Kakan (added kan, 加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
+| Win by Self-draw (自摸和)             | `108-2-2-3`   |                                                                            |
+| Kyuushu Kyuuhai (abortive draw by nine terminals and honors, 九種九牌) | `109-2-2-3`   |                                                                            |
+| Skip                         | `110-2-2-3`   |                                                                           |
+| Chii (chi, チー, 吃)         | `TYPE-2-2-2`  | `TYPE = 111 + CHII`                                                        |
+| Pon (peng, ポン, 碰)         | `TYPE-2-2-FROM` | `TYPE = 201 + PON`                                                       |
+| Daiminkan (open kan, 大明槓)        | `TYPE-2-2-FROM` | `TYPE = 241 + TILE`<br/>`TILE` is the discarded tile.                    |
+| Win on Discard (ron, 栄和)                  | `278-2-2-FROM` |                                                                           |
+| &lt;PADDING&gt;              | `279-2-2-3` | (used for padding)                                                        |
+
+In addition, `FROM` has the following meaning.
+
+| Value | Meaning                                                                                                    |
+|-------|------------------------------------------------------------------------------------------------------------|
 | 0     | The player of interest’s shimocha, i.e., the player immediately after the player of interest in turn order |
 | 1     | The player of interest’s toimen, i.e., the player seated opposite the player of interest                   |
 | 2     | The player of interest's kamicha, i.e., the player immediately before the player of interest in turn order |
 | 3     | N/A (used for events other than melds, i.e., events for which the concept of "from whom" does not exist)   |
-
-# Candidate Features
-
-All candidate features (or simply candidates) are a 4-tuple of non-negative integers separated by hyphens, i.e., `TYPE-MOQIE-LIQI-FROM`. The meaning of each 4-tuple is as follows.
-
-| Type of Actions              | Value         | Note                                                                      |
-|------------------------------|---------------|---------------------------------------------------------------------------|
-| Tile Discard                 | `TYPE-MOQIE-LIQI-3`   | `TYPE = TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
-| An Gang (暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
-| Jia Gang (加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
-| Zimo Hu (自摸和)             | `108-2-2-3`   |                                                                            |
-| Jiu Zhong Jiu Pai (九種九牌) | `109-2-2-3`   |                                                                            |
-| Skip                         | `110-2-2-3`   |                                                                           |
-| Chii (chi, チー, 吃)         | `TYPE-2-2-2`  | `TYPE = 111 + CHII`                                                        |
-| Pon (peng, ポン, 碰)         | `TYPE-2-2-FROM` | `TYPE = 201 + PON`                                                       |
-| Da Ming Gang (大明槓)        | `TYPE-2-2-FROM` | `TYPE = 241 + TILE`<br/>`TILE` is the discarded tile.                    |
-| Rong (栄和)                  | `278-2-2-FROM` |                                                                           |
-| &lt;PADDING&gt;              | `279-2-2-3` | (used for padding)                                                        |
-
-The meaning of `FROM` is the same as the one of progression features.
