@@ -8,13 +8,13 @@ See [[v3]Notes on Training Data ‐ Common Conventions](https://github.com/Cryol
 
 ## State Features
 
-In this document, a *state* refers to either the very beginning of a particular round of a game, the very end of a particular round of a game, or a decision-making point for a player. *Features* of a state refer to various pieces of information related to that state. Features of a state can be divided into four categories: "sparse features," "numeric features," "progression features," and "candidate features." *Sparse features* are categorical data related to the state, cannot be interpreted numerically, and do not pertain to the game progression up to that state. *Numeric features* are data related to the state that can be interpreted numerically, and do not pertain to the game progression up to that state. *Progression features* are data related to the game progression leading up to that state. *Candidate features*, or simply *candidates*, are defined only if the state is a decision-making point and consist of all possible actions that can be chosen at that point.
+In this document, a *state* refers to either the very beginning of a particular round of a game, the very end of a particular round of a game, or a decision point for a player. *Features* of a state refer to various pieces of information related to that state. Features of a state can be divided into four categories: "categorical features," "numeric features," "history features," and "candidate features." *Categorical features* are categorical data related to the state, cannot be interpreted numerically, and do not pertain to the game history up to that state. *Numeric features* are data related to the state that can be interpreted numerically, and do not pertain to the game history up to that state. *History features* are data related to the game history leading up to that state. *Candidate features*, or simply *candidates*, are defined only if the state is a decision point and consist of all possible actions that can be chosen at that point.
 
 The following will describe the specifications of state features.
 
-### Sparse Features
+### Categorical Features
 
-All sparse features are an non-negative integers. The meaning of each integer is as follows.
+All categorical features are an non-negative integers. The meaning of each integer is as follows.
 
 | Title                               | Value                                                | Note                            |
 |-------------------------------------|------------------------------------------------------|---------------------------------|
@@ -107,72 +107,72 @@ All numeric features are an non-negative integers. The meaning of each integer i
 | 4             | The score of the player across                 |
 | 5             | The score of the left player                   |
 
-### Progression Features
+### History Features
 
-All progression features are a 5-tuple of non-negative integers separated by hyphens, i.e., `ACTOR-TYPE-MOQIE-LIQI-FROM`. These represent the sequence of discards and meldings made from the start of each round to the state in question, arranged in the order they occurred. The meaning of each 5-tuple is as follows.
+All history features are a 5-tuple of non-negative integers separated by hyphens, i.e., `ACTOR-TYPE-TSUMOGIRI-RIICHI-FROM`. These represent the sequence of discards and meldings made from the start of each round to the state in question, arranged in the order they occurred. The meaning of each 5-tuple is as follows.
 
 | Title                  | Values          | Note                                      |
 |------------------------|-----------------|-------------------------------------------|
 | Begging of Round       | `4-0-2-2-4`     | Always starts with this feature           |
-| Discard of Tile (打牌) | `ACTOR-TYPE-MOQIE-LIQI-4` | `TYPE = 1 + TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
-| Chow (Chi, チー, 吃)   | `ACTOR-TYPE-2-2-FROM`   | `TYPE = 38 + CHI` |
+| Tile Discard (打牌) | `ACTOR-TYPE-TSUMOGIRI-RIICHI-4` | `TYPE = 1 + TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
+| Chii (Chi, チー, 吃)   | `ACTOR-TYPE-2-2-FROM`   | `TYPE = 38 + CHI` |
 | Pon (peng, ポン, 碰)   | `ACTOR-TYPE-2-2-FROM`  | `TYPE = 128 + PENG` |
-| Da Ming Gang (大明槓)  | `ACTOR-TYPE-2-2-FROM` | `TYPE = 168 + TILE`<br/>`TILE` is the discarded tile. |
-| An Gang (暗槓)         | `ACTOR-TYPE-2-2-4` | `TYPE = 205 + TILE'` |
-| Jia Gang (加槓)        | `ACTOR-TYPE-2-2-4` | `TYPE = 239 + TILE`<br/>`TILE` is the tile newly added to the existing peng. |
+| Daiminkan (open kan, 大明槓)  | `ACTOR-TYPE-2-2-FROM` | `TYPE = 168 + TILE`<br/>`TILE` is the discarded tile. |
+| Ankan (concealed kan, 暗槓)         | `ACTOR-TYPE-2-2-4` | `TYPE = 205 + TILE'` |
+| Kakan (added kan, 加槓)        | `ACTOR-TYPE-2-2-4` | `TYPE = 239 + TILE`<br/>`TILE` is the tile newly added to the existing pon. |
 | &lt;PADDING&gt;        | `4-276-2-2-4` | (used for padding) |
 
 ### Candidate Features
 
-All candidate features (or simply candidates) are a 4-tuple of non-negative integers separated by hyphens, i.e., `TYPE-MOQIE-LIQI-FROM`. The meaning of each 4-tuple is as follows.
+All candidate features (or simply candidates) are a 4-tuple of non-negative integers separated by hyphens, i.e., `TYPE-TSUMOGIRI-RIICHI-FROM`. The meaning of each 4-tuple is as follows.
 
 | Type of Actions              | Value         | Note                                                                      |
 |------------------------------|---------------|---------------------------------------------------------------------------|
-| Discarding tile              | `TYPE-MOQIE-LIQI-3`   | `TYPE = TILE`<br/>`MOQIE = 0`: hand discard (tedashi)<br/>`MOQIE = 1`: draw discard (tsumogiri)<br/>`LIQI = 0`: w/o riichi declaration<br/>`LIQI = 1`: w/ riichi declaration |
-| An Gang (暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
-| Jia Gang (加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
-| Zimo Hu (自摸和)             | `108-2-2-3`   |                                                                            |
-| Jiu Zhong Jiu Pai (九種九牌) | `109-2-2-3`   |                                                                            |
+| Tile Discard              | `TYPE-TSUMOGIRI-RIICHI-3`   | `TYPE = TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
+| Ankan (concealed kan, 暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
+| Kakan (added kan, 加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
+| Win by Self-draw (自摸和)             | `108-2-2-3`   |                                                                            |
+| Kyuushu Kyuuhai (九種九牌) | `109-2-2-3`   |                                                                            |
 | Skip                         | `110-2-2-3`   |                                                                           |
-| Chow (chi, チー, 吃)         | `TYPE-2-2-2`  | `TYPE = 111 + CHI`                                                         |
+| Chii (chi, チー, 吃)         | `TYPE-2-2-2`  | `TYPE = 111 + CHI`                                                         |
 | Pon (peng, ポン, 碰)         | `TYPE-2-2-FROM` | `TYPE = 201 + PENG`                                                      |
-| Da Ming Gang (大明槓)        | `TYPE-2-2-FROM` | `TYPE = 241 + TILE`<br/>`TILE` is the discarded tile.                    |
-| Rong (栄和)                  | `278-2-2-FROM` |                                                                           |
+| Daiminkan (open kan, 大明槓)        | `TYPE-2-2-FROM` | `TYPE = 241 + TILE`<br/>`TILE` is the discarded tile.                    |
+| Win on Discard (ron, 栄和)                  | `278-2-2-FROM` |                                                                           |
 | &lt;PADDING&gt;              | `279-2-2-FROM` | (used for padding)                                                        |
 
 ## Training Data Format for Supervised Learning (SL)
 
-Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision-making point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision-making point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
+Roughly speaking, the *training data format for supervised learning* represents the set of triplets, which consist of the situation of a decision point (see [Annotate](https://github.com/Cryolite/kanachan/tree/main/src/annotation) for the definition of a *decision point*), the actual action taken by the player at that point, and the results of the round and game where that point appears.
 
-In this format, the annotation of a decision-making point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first field is for debugging purposes only, the next 4 fields represent the [state features](#state-features) of a decision-making point, the next field represents the actual action taken by the player at that point, and the final two fields represent the round and game results.
+In this format, the annotation of a decision point is represented by one text line. Each line is tab-separated into 8 fields, and each field is in turn comma-separated into elements. In each line, the first field is for debugging purposes only, the next 4 fields represent the [state features](#state-features) of a decision point, the next field represents the actual action taken by the player at that point, and the final two fields represent the round and game results.
 
 ### 0th Field: Game UUID
 
-The 0th field consists of the game UUID, which uniquely identifies the game in which the decision-making point appears. This field is for debugging purposes only and is not used for training at all.
+The 0th field consists of the game UUID, which uniquely identifies the game in which the decision point appears. This field is for debugging purposes only and is not used for training at all.
 
-### 1st Field: Sparse Features
+### 1st Field: Categorical Features
 
-The 1st field consists of the [sparse features](#sparse-features) of the decision-making point.
+The 1st field consists of the [categorical features](#categorical-features) of the decision point.
 
 ### 2nd Field: Numeric Features
 
-The 2nd field consists of the [numeric features](#numeric-features) of the decision-making point.
+The 2nd field consists of the [numeric features](#numeric-features) of the decision point.
 
-### 3rd Field: Progression Features
+### 3rd Field: History Features
 
-The 3rd field consists of the [progression features](#progression-features) of the decision-making point.
+The 3rd field consists of the [history features](#progression-features) of the decision point.
 
 ### 4th Field: Candidate Features
 
-The 4th field consists of the [candidate features](#candidate-features) of the decision-making point.
+The 4th field consists of the [candidate features](#candidate-features) of the decision point.
 
 ### 5th Field: Actual Action
 
-The 5th field indicates the actual action chosen by the player (indicated by **Seat**) at the decision-making point. This field is the index to one of the possible actions enumerated in the 4th field.
+The 5th field indicates the actual action chosen by the player (indicated by **Seat**) at the decision point. This field is the index to one of the possible actions enumerated in the 4th field.
 
 ### 6th Field: Round Summary
 
-The 6th field indicates the summary of the round where the decision-making point appears. This field consists of a maximum of 7 elements. This field consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
+The 6th field indicates the summary of the round where the decision point appears. This field consists of a maximum of 7 elements. This field consists of multiple elements only in the case of double or triple deal-ins (ダブロン, トリプルロン), or the end of a round due to an exhaustive draw (荒牌平局).
 
 | Value | Explanation                                                                                          |
 |-------|------------------------------------------------------------------------------------------------------|
@@ -209,7 +209,7 @@ The 6th field indicates the summary of the round where the decision-making point
 
 ### 7th Field: Results
 
-The 7th field represents the result of the round where the decision-making point appears and the result of the game. This field consists of exactly 14 elements.
+The 7th field represents the result of the round where the decision point appears and the result of the game. This field consists of exactly 14 elements.
 
 | Element Index  | Explanation                                            |
 |----------------|--------------------------------------------------------|
@@ -230,13 +230,13 @@ The 7th field represents the result of the round where the decision-making point
 
 ## Training Data Format for Offline Reinforcement Learning (Offline RL)
 
-Roughly speaking, the _training data format for offline reinforcement learning_ consists of a set of triplets (*s*, *a*, *s*') or (*s*, *a*, *o*), which represent state transitions from a decision-making point to either the next consecutive decision-making point or the "terminal state" of the game.
+Roughly speaking, the _training data format for offline reinforcement learning_ consists of a set of triplets (*s*, *a*, *s*') or (*s*, *a*, *o*), which represent state transitions from a decision point to either the next consecutive decision point or the "terminal state" of the game.
 
-In the former, (*s*, *a*, *s*'), *s* and *s*' represent the situation at two consecutive decision-making points as seen from one player's perspective. From this, *s* is not the last decison-making point of each game for any given player. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player.
+In the former, (*s*, *a*, *s*'), *s* and *s*' represent the situation at two consecutive decision points as seen from one player's perspective. From this, *s* is not the last decison point of each game for any given player. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*, *s*') represents a state transition from *s* to *s*', from the perspective of one player.
 
-In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision-making point from the perspective of a player in each game. Note that (*s*, *a*, *o*) represents the last decision-making point "from the perspective of a player", so there exist four (*s*, *a*, *o*) in each game of a 4-player mahjong. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each game, where *a* is the last action taken by the player in that game. *o* is the result of the game.
+In the latter, (*s*, *a*, *o*), *s* represents the situation at the last decision point from the perspective of a player in each game. Note that (*s*, *a*, *o*) represents the last decision point "from the perspective of a player", so there exist four (*s*, *a*, *o*) in each game of a 4-player mahjong. *a* represents the action taken by the player at *s*. In other words, (*s*, *a*) represents a state transition from *s* to the "terminal state" of each game, where *a* is the last action taken by the player in that game. *o* is the result of the game.
 
-Let me describe this format in more detail. The annotation of a state transition from a decision-making point to the next consecutive decision-making point or the terminal state of the game is represented by one text line. Each line is tab-separated into either 10, 12, or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision-making point to the next consecutive decision-making point. In these cases, the former decision-making point is not the last one for a player in a round. Lines with 12 tab-separated fields are annotations of state transitions from the last decision-making point for a player in a round to the next consecutive (and thus beginning-of-round) decision-making point. Lines with 8 tab-separated fields are annotations of state transitions from the last decision-making point for a player in a game to the terminal state of the game.
+Let me describe this format in more detail. The annotation of a state transition from a decision point to the next consecutive decision point or the terminal state of the game is represented by one text line. Each line is tab-separated into either 10, 12, or 8 fields, and each field is in turn comma-separated into elements. Lines with 10 tab-separated fields are annotations of state transitions from a decision point to the next consecutive decision point. In these cases, the former decision point is not the last one for a player in a round. Lines with 12 tab-separated fields are annotations of state transitions from the last decision point for a player in a round to the next consecutive (and thus beginning-of-round) decision point. Lines with 8 tab-separated fields are annotations of state transitions from the last decision point for a player in a game to the terminal state of the game.
 
 ### Format for Lines with 10 Tab-Separated Fields
 
@@ -246,17 +246,17 @@ This format represents the transition between two consecutive states from the pe
 
 The 0th field consists of the game UUID, which uniquely identifies the game in which the transition appears. This field is for debugging purposes only and is not used for training at all.
 
-#### 1st Field: Sparse Features of Former State
+#### 1st Field: Categorical Features of Former State
 
-The 1st field consists of the [sparse features](#sparse-features) of the former state.
+The 1st field consists of the [categorical features](#categorical-features) of the former state.
 
 #### 2nd Field: Numeric Features of Former State
 
 The 2nd field consists of the [numeric features](#numeric-features) of the former state.
 
-#### 3rd Field: Progression Features of Former State
+#### 3rd Field: History Features of Former State
 
-The 3rd field consists of the [progression features](#progression-features) of the former state.
+The 3rd field consists of the [history features](#history-features) of the former state.
 
 #### 4th Field: Candidate Features of Former State
 
@@ -266,17 +266,17 @@ The 4th field consists of the [candidate features](#candidate-features) of the f
 
 The 5th field indicates the actual action chosen by the player at the former state. This field is the index to one of the possible actions enumerated in the 4th field.
 
-#### 6th Field: Sparse Features of Latter State
+#### 6th Field: Categorical Features of Latter State
 
-The 6th field consists of the [sparse features](#sparse-features) of the latter state.
+The 6th field consists of the [categorical features](#categorical-features) of the latter state.
 
 #### 7th Field: Numeric Features of Latter State
 
 The 7th field consists of the [numeric features](#numeric-features) of the latter state.
 
-#### 8th Field: Progression Features of Latter State
+#### 8th Field: History Features of Latter State
 
-The 8th field consists of the [progression features](#progression-features) of the latter state.
+The 8th field consists of the [history features](#history-features) of the latter state.
 
 #### 9th Field: Candidate Features of Latter State
 
@@ -326,9 +326,9 @@ The 7th field represents the results of the round and the game where the transit
 
 ### 0th Column: Game UUID
 
-### 1st Column: Sparse Features
+### 1st Column: Categorical Features
 
-The 1st column consists of *sparse features*. All the elements in this column are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
+The 1st column consists of *categorical features*. All the elements in this column are an non-negative integer. These integers are used as indices for embeddings, which are finally used as a part of inputs to models. The meaning of each integer is as follows.
 
 | Title                                                    | Value                                                | Note                            |
 |----------------------------------------------------------|------------------------------------------------------|---------------------------------|
