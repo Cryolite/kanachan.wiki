@@ -142,7 +142,7 @@ All candidate features (or simply candidates) are a 4-tuple of non-negative inte
 
 | Type of Actions              | Value         | Note                                                                      |
 |------------------------------|---------------|---------------------------------------------------------------------------|
-| Tile Discard                 | `TYPE-TSUMOGIRI-LIQI-3`   | `TYPE = TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
+| Tile Discard                 | `TYPE-TSUMOGIRI-RIICHI-3`   | `TYPE = TILE`<br/>`TSUMOGIRI = 0`: hand discard (tedashi)<br/>`TSUMOGIRI = 1`: draw discard (tsumogiri)<br/>`RIICHI = 0`: w/o riichi declaration<br/>`RIICHI = 1`: w/ riichi declaration |
 | Ankan (concealed kan, 暗槓)               | `TYPE-2-2-3`  | `TYPE = 37 + TILE'`                                                        |
 | Kakan (added kan, 加槓)              | `TYPE-2-2-3`  | `TYPE = 71 + TILE`<br/>`TILE` is the tile newly added to an existing peng. |
 | Win by Self-draw (自摸和)             | `108-2-2-3`   |                                                                            |
